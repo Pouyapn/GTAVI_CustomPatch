@@ -92,7 +92,7 @@ Instead of editing config files over FTP every time you want to flip a patch, yo
 
 | File | Size | SHA-256 |
 | :--- | :---: | :--- |
-| `GTAVI_CustomPatch_v1.2.1.elf` | `804,280 B` | `2A6205F279979288A45BA26EB4367F801970949C3821407CBE5A67A17B7D6AE3` |
+| `GTAVI_CustomPatch_v1.2.1.elf` | `804,280 B` | `8A71338E50748EA9000A54F2039C0ED03779F9A04C4EC08C1E57FF4EBCE46D7C` |
 
 Check [`SHA256SUMS.txt`](SHA256SUMS.txt) to verify your download before copying it to the console.
 
@@ -247,7 +247,7 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
     <tr>
       <td dir="ltr" align="left"><code>GTAVI_CustomPatch_v1.2.1.elf</code></td>
       <td dir="ltr" align="left">804,280 B</td>
-      <td dir="ltr" align="left"><code>2A6205F279979288A45BA26EB4367F801970949C3821407CBE5A67A17B7D6AE3</code></td>
+      <td dir="ltr" align="left"><code>8A71338E50748EA9000A54F2039C0ED03779F9A04C4EC08C1E57FF4EBCE46D7C</code></td>
     </tr>
   </tbody>
 </table>
