@@ -19,6 +19,10 @@
   <a href="CHANGELOG.md"><strong>Changelog</strong></a>
 </p>
 
+<p align="center">
+  <img src="images/preview.png" alt="GTA VI CustomPatch PS5 Web Control Panel" width="100%">
+</p>
+
 ---
 
 <a id="english"></a>
