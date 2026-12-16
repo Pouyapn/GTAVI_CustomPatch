@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Offline Web UI &amp; standalone patch payload for Grand Theft Auto VI on PS5</strong><br>
-  <strong>پنل وب آفلاین و پچ اختصاصی GTA VI برای PS5</strong>
+  <span dir="rtl"><strong>پنل وب آفلاین و پچ اختصاصی <span dir="ltr">GTA VI</span> برای <span dir="ltr">PS5</span></strong></span>
 </p>
 
 <p align="center">
@@ -111,92 +111,162 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
 ---
 
 <a id="farsi"></a>
-<div dir="rtl">
+<div dir="rtl" align="right">
 
-## فارسی
+<h2 dir="rtl">فارسی</h2>
 
-### معرفی
+<h3 dir="rtl">معرفی</h3>
 
-**GTA VI CustomPatch** فورک فارسی و شخصی‌سازی‌شده‌ی [ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch) برای بازی **Grand Theft Auto VI (`PPSA38500`)** روی PS5 است که تمام پچ‌ها را در یک فایل `.elf` مستقل همراه با **پنل کنترل وب آفلاین** در اختیارتان می‌گذارد.
+<p dir="rtl">پروژه‌ی <span dir="ltr"><strong>GTA VI CustomPatch</strong></span> فورک شخصی‌سازی‌شده‌ی <a href="https://github.com/ZiZc3/VI-Patch"><span dir="ltr">ZiZc3/VI-Patch</span></a> برای بازی <span dir="ltr"><strong>Grand Theft Auto VI</strong></span> با کد <code dir="ltr">PPSA38500</code> روی کنسول <span dir="ltr">PS5</span> است که تمام پچ‌ها را در یک فایل <code dir="ltr">.elf</code> مستقل همراه با <strong>پنل کنترل وب آفلاین</strong> در اختیارتان می‌گذارد.</p>
 
-به‌جای ویرایش دستی فایل‌های متنی از طریق FTP، می‌توانید هر ۴۹ گزینه را مستقیماً داخل مرورگر PS5 با دسته‌ی DualSense (یا از روی گوشی و کامپیوتر در همان شبکه محلی) روشن و خاموش کنید. تنظیمات روی کنسول ذخیره می‌شوند و در هر بار اجرای بازی به‌صورت خودکار اعمال خواهند شد.
+<p dir="rtl">به‌جای ویرایش دستی فایل‌های متنی از طریق <span dir="ltr">FTP</span>، می‌توانید هر ۴۹ گزینه را مستقیماً داخل مرورگر <span dir="ltr">PS5</span> با دسته‌ی <span dir="ltr">DualSense</span> (یا از روی گوشی و کامپیوتر در همان شبکه محلی) روشن و خاموش کنید. تنظیمات روی کنسول ذخیره می‌شوند و در هر بار اجرای بازی به‌صورت خودکار اعمال خواهند شد.</p>
 
-### پیش‌نیازها
+<h3 dir="rtl">پیش‌نیازها</h3>
 
-- **کنسول:** PS5 با فریم‌ور **11.60** و پیلودلودر (مثل `ps5_autoloader` یا هر ابزار ارسال ELF)
-- **نسخه‌ی بازی:** Grand Theft Auto VI (`PPSA38500`)، آپدیت **01.002.002**
-- **فایل انتشار:** نسخه‌ی استاندارد (`GTAVI_CustomPatch_v1.2.1.elf`)
+<ul dir="rtl">
+  <li dir="rtl"><strong>کنسول:</strong> <span dir="ltr">PS5</span> با فریم‌ور <code dir="ltr">11.60</code> و پیلودلودر (مثل <code dir="ltr">ps5_autoloader</code> یا هر ابزار ارسال <span dir="ltr">ELF</span>)</li>
+  <li dir="rtl"><strong>نسخه‌ی بازی:</strong> <span dir="ltr">Grand Theft Auto VI</span> با کد <code dir="ltr">PPSA38500</code> و آپدیت <code dir="ltr">01.002.002</code></li>
+  <li dir="rtl"><strong>فایل انتشار:</strong> نسخه‌ی استاندارد با نام <code dir="ltr">GTAVI_CustomPatch_v1.2.1.elf</code></li>
+</ul>
 
-### قابلیت‌های نسخه‌ی v1.2.1
+<h3 dir="rtl">قابلیت‌های نسخه‌ی <span dir="ltr">v1.2.1</span></h3>
 
-- **پنل وب آفلاین (`http://127.0.0.1:47972`):** به‌صورت خودکار در مرورگر PS5 باز می‌شود (قابل غیرفعال‌سازی) و از طریق گوشی یا کامپیوتر در شبکه محلی با آدرس `http://<PS5-IP>:47972` هم در دسترس است. دارای ناوبری کامل با D-Pad دسته و دکمه‌ی تنظیمات پیشنهادی.
-- **فیکس‌های ضروری:** فیکس کامل آب‌وهوا (چرخه‌ی ۱۸۱ روزه)، فیکس کلاسیک آب‌وهوا، فیکس آب‌وهوا (XML Story)، فیکس آسمان و روشنایی کناری، و فیکس بستن بازی (`CE-108255-1`).
-- **فریم‌ریت، وضوح و PS5 Pro:** حالت‌های `60 FPS` و `40 FPS`، وضوح رندر `1080p` و `720p`، و پروفایل‌های `PS5 Pro (PSSR)` و `PS5 Pro (TAA)`.
-- **گرافیک، نسبت تصویر و فیلتر رنگ:** حذف تاری حرکت، تاری پس‌زمینه، وینیت، لبه‌های تیره، درخشش (Bloom) و بازتاب لنز؛ نسبت‌های عریض `21:9` و `32:9`؛ تنظیم زاویه دید (`FOV %`)؛ ۱۱ فیلتر رنگ زنده با تنظیم شدت (`۰ تا ۱۰`).
-- **دوربین و کنترل‌ها:** نمای اول‌شخص، دوربین آزاد (Freecam)، حذف لرزش دوربین و نشانه‌گیری با ژیروسکوپ (Gyro Aim).
-- **گیم‌پلی، چیت‌ها و کنترل زنده‌ی پلیس:** قطع عضو در انفجار (با درصد احتمال)، خون و آسیب روی اجساد، باز کردن تنظیمات مخفی منو، رد کردن لوگوی شروع، حذف سانسور، پول نامحدود (`$20,000`)، جلوگیری از کاهش پول، حداکثر رابطه، پروفایل جنایی حرفه‌ای، حداکثر قدرت/استقامت/تمرکز، `Never Wanted` و کنترل زنده‌ی ستاره‌های پلیس (`+۱ / -۱` ستاره).
-- **کاراکتر و ظاهر:** تغییر وضعیت لباس و جایگزینی کاراکتر (`Mandy` یا `Vicky` به‌جای `Lucia`).
-- **رادیو اختصاصی داخل بازی:** پخش فایل‌های `MP3`، `FLAC`، `WAV` و `OGG` از مسیر `/data/vi-patch/radio/` یا پوشه‌ی `radio/` روی فلش USB روی ایستگاه Custom (با کنترل صدا `۰ تا ۱۰` و گزینه‌ی پخش فقط داخل خودرو).
+<ul dir="rtl">
+  <li dir="rtl"><strong>پنل وب آفلاین:</strong> پس از اجرا روی آدرس <code dir="ltr">http://127.0.0.1:47972</code> در مرورگر کنسول باز می‌شود (قابل غیرفعال‌سازی) و از گوشی یا کامپیوتر در شبکه محلی با آدرس <code dir="ltr">http://&lt;PS5-IP&gt;:47972</code> هم در دسترس است. دارای کنترل کامل با جهت‌های دسته و دکمه‌ی تنظیمات پیشنهادی.</li>
+  <li dir="rtl"><strong>فیکس‌های ضروری:</strong> فیکس کامل آب‌وهوا (چرخه‌ی ۱۸۱ روزه)، فیکس کلاسیک آب‌وهوا، فیکس آب‌وهوا با حالت <span dir="ltr">XML Story</span>، فیکس آسمان و روشنایی کناری، و فیکس بستن بازی برای خطای <code dir="ltr">CE-108255-1</code>.</li>
+  <li dir="rtl"><strong>فریم‌ریت، وضوح و <span dir="ltr">PS5 Pro</span>:</strong> حالت‌های <code dir="ltr">60 FPS</code> و <code dir="ltr">40 FPS</code>، وضوح رندر <code dir="ltr">1080p</code> و <code dir="ltr">720p</code>، و پروفایل‌های <code dir="ltr">PS5 Pro (PSSR)</code> و <code dir="ltr">PS5 Pro (TAA)</code>.</li>
+  <li dir="rtl"><strong>گرافیک، نسبت تصویر و فیلتر رنگ:</strong> حذف تاری حرکت، تاری پس‌زمینه، وینیت، لبه‌های تیره، درخشش (<span dir="ltr">Bloom</span>) و بازتاب لنز؛ نسبت‌های عریض <code dir="ltr">21:9</code> و <code dir="ltr">32:9</code>؛ تنظیم زاویه دید (<code dir="ltr">FOV %</code>)؛ ۱۱ فیلتر رنگ زنده با تنظیم شدت از ۰ تا ۱۰.</li>
+  <li dir="rtl"><strong>دوربین و کنترل‌ها:</strong> نمای اول‌شخص، دوربین آزاد (<span dir="ltr">Freecam</span>)، حذف لرزش دوربین و نشانه‌گیری با ژیروسکوپ (<span dir="ltr">Gyro Aim</span>).</li>
+  <li dir="rtl"><strong>گیم‌پلی، چیت‌ها و کنترل زنده‌ی پلیس:</strong> قطع عضو در انفجار (با درصد احتمال)، خون و آسیب روی اجساد، باز کردن تنظیمات مخفی منو، رد کردن لوگوی شروع، حذف سانسور، پول نامحدود (<code dir="ltr">$20,000</code>)، جلوگیری از کاهش پول، حداکثر رابطه، پروفایل جنایی حرفه‌ای، حداکثر قدرت/استقامت/تمرکز، حالت بدون پلیس (<span dir="ltr">Never Wanted</span>) و تغییر زنده‌ی ستاره‌های پلیس (<code dir="ltr">+1 / -1</code> ستاره).</li>
+  <li dir="rtl"><strong>کاراکتر و ظاهر:</strong> تغییر وضعیت لباس و جایگزینی کاراکتر <span dir="ltr">Mandy</span> یا <span dir="ltr">Vicky</span> به‌جای <span dir="ltr">Lucia</span>.</li>
+  <li dir="rtl"><strong>رادیو اختصاصی داخل بازی:</strong> پخش فایل‌های <code dir="ltr">MP3</code>، <code dir="ltr">FLAC</code>، <code dir="ltr">WAV</code> و <code dir="ltr">OGG</code> از مسیر <code dir="ltr">/data/vi-patch/radio/</code> یا پوشه‌ی <code dir="ltr">radio/</code> روی فلش <span dir="ltr">USB</span> روی ایستگاه <span dir="ltr">Custom</span> (با کنترل صدا از ۰ تا ۱۰ و گزینه‌ی پخش فقط داخل خودرو).</li>
+</ul>
 
-### نصب و اجرا
+<h3 dir="rtl">نصب و اجرا</h3>
 
-1. فایل **`GTAVI_CustomPatch_v1.2.1.elf`** را از بخش [Releases](https://github.com/Pouyapn/GTAVI_CustomPatch/releases) دانلود کنید.
-2. فایل را در مسیر `/data/ps5_autoloader/` کپی کنید یا با پیلودلودر دلخواه به کنسول بفرستید.
-3. پس از اجرا، نوتیفیکیشن آماده بودن روی PS5 نمایش داده می‌شود و پنل وب روی آدرس `http://127.0.0.1:47972` باز می‌گردد.
-4. گزینه‌های دلخواه را انتخاب کنید، دکمه‌ی **`□`** (یا **ذخیره تنظیمات**) را بزنید و وارد بازی شوید. تنظیمات در `/data/gtavi_custom/config.txt` ذخیره شده و هر بار با اجرای بازی اعمال می‌شوند.
+<ol dir="rtl">
+  <li dir="rtl">فایل <code dir="ltr">GTAVI_CustomPatch_v1.2.1.elf</code> را از بخش <a href="https://github.com/Pouyapn/GTAVI_CustomPatch/releases">انتشارها (<span dir="ltr">Releases</span>)</a> دانلود کنید.</li>
+  <li dir="rtl">فایل را در مسیر <code dir="ltr">/data/ps5_autoloader/</code> کپی کنید یا با پیلودلودر دلخواه به کنسول بفرستید.</li>
+  <li dir="rtl">پس از اجرا، نوتیفیکیشن آماده بودن روی <span dir="ltr">PS5</span> نمایش داده می‌شود و پنل وب روی آدرس <code dir="ltr">http://127.0.0.1:47972</code> باز می‌گردد.</li>
+  <li dir="rtl">گزینه‌های دلخواه را انتخاب کنید، دکمه‌ی <strong>مربع (<code dir="ltr">□</code>)</strong> یا «ذخیره تنظیمات» را بزنید و وارد بازی شوید. تنظیمات در مسیر <code dir="ltr">/data/gtavi_custom/config.txt</code> ذخیره شده و در هر بار اجرای بازی خودکار اعمال می‌شوند.</li>
+</ol>
 
-### کلیدهای دسته و شورتکات‌ها
+<h3 dir="rtl">کلیدهای دسته و شورتکات‌ها</h3>
 
-**داخل پنل وب (DualSense / کیبورد):**
+<p dir="rtl"><strong>داخل پنل وب (<span dir="ltr">DualSense</span> و کیبورد):</strong></p>
 
-| کلید | عملکرد |
-| :--- | :--- |
-| جهت‌های دسته / کیبورد | حرکت بین گزینه‌ها |
-| `X` / `Enter` | روشن/خاموش کردن یا تغییر مقدار |
-| `□` (مربع) | ذخیره تنظیمات در `/data/gtavi_custom/config.txt` |
-| `△` (مثلث) | اعمال تنظیمات پیشنهادی |
-| `○` (دایره) | بستن صفحه |
+<table dir="rtl">
+  <thead>
+    <tr>
+      <th dir="rtl" align="right">کلید</th>
+      <th dir="rtl" align="right">عملکرد</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td dir="rtl" align="right">جهت‌های دسته یا کیبورد</td>
+      <td dir="rtl" align="right">حرکت بین گزینه‌ها</td>
+    </tr>
+    <tr>
+      <td dir="ltr" align="left"><code>X / Enter</code></td>
+      <td dir="rtl" align="right">روشن/خاموش کردن یا تغییر مقدار</td>
+    </tr>
+    <tr>
+      <td dir="rtl" align="right">مربع (<code dir="ltr">□</code>)</td>
+      <td dir="rtl" align="right">ذخیره تنظیمات در <code dir="ltr">/data/gtavi_custom/config.txt</code></td>
+    </tr>
+    <tr>
+      <td dir="rtl" align="right">مثلث (<code dir="ltr">△</code>)</td>
+      <td dir="rtl" align="right">اعمال تنظیمات پیشنهادی</td>
+    </tr>
+    <tr>
+      <td dir="rtl" align="right">دایره (<code dir="ltr">○</code>)</td>
+      <td dir="rtl" align="right">بستن صفحه</td>
+    </tr>
+  </tbody>
+</table>
 
-**شورتکات‌های داخل بازی (در صورت فعال بودن گزینه در پنل):**
+<p dir="rtl"><strong>شورتکات‌های داخل بازی (در صورت فعال بودن گزینه در پنل):</strong></p>
 
-| کلید ترکیبی | عملکرد |
-| :--- | :--- |
-| `R3 + D-pad Right` | تغییر به نمای اول‌شخص |
-| `L3 + D-pad Up` | افزایش سطح تعقیب پلیس (`+۱` ستاره) |
-| `L3 + D-pad Down` | کاهش سطح تعقیب پلیس (`-۱` ستاره) |
-| `Hold D-pad Down + R3` | حذف / پوشیدن لباس |
-| `Station Wheel` | انتخاب ایستگاه رادیو اختصاصی (Custom) |
+<table dir="rtl">
+  <thead>
+    <tr>
+      <th dir="rtl" align="right">کلید ترکیبی</th>
+      <th dir="rtl" align="right">عملکرد</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td dir="ltr" align="left"><code>R3 + D-pad Right</code></td>
+      <td dir="rtl" align="right">تغییر به نمای اول‌شخص</td>
+    </tr>
+    <tr>
+      <td dir="ltr" align="left"><code>L3 + D-pad Up</code></td>
+      <td dir="rtl" align="right">افزایش سطح تعقیب پلیس (یک ستاره بیشتر)</td>
+    </tr>
+    <tr>
+      <td dir="ltr" align="left"><code>L3 + D-pad Down</code></td>
+      <td dir="rtl" align="right">کاهش سطح تعقیب پلیس (یک ستاره کمتر)</td>
+    </tr>
+    <tr>
+      <td dir="ltr" align="left"><code>Hold D-pad Down + R3</code></td>
+      <td dir="rtl" align="right">حذف یا پوشیدن لباس</td>
+    </tr>
+    <tr>
+      <td dir="ltr" align="left"><code>Station Wheel</code></td>
+      <td dir="rtl" align="right">انتخاب ایستگاه رادیو اختصاصی (<span dir="ltr">Custom</span>)</td>
+    </tr>
+  </tbody>
+</table>
 
-### نکات مهم و عیب‌یابی کوتاه
+<h3 dir="rtl">نکات مهم و عیب‌یابی کوتاه</h3>
 
-- **۶۰ و ۴۰ فریم:** برای عملکرد درست، خروجی `120 Hz` در تنظیمات کنسول/نمایشگر باید فعال باشد.
-- **فیکس‌های آب‌وهوا:** فقط یکی از حالت‌های فیکس آب‌وهوا را هم‌زمان روشن کنید.
-- **ستاره‌های پلیس:** گزینه‌ی `Never Wanted` با افزایش/کاهش ستاره‌ی پلیس متضاد است و پنل این تداخل را خودکار مدیریت می‌کند.
-- **Ultrawide و FOV:** نسبت‌های `21:9` / `32:9` را هم‌زمان با `FOV %` سوم‌شخص فعال نکنید.
-- **رادیو اختصاصی:** فایل‌های صوتی (`MP3 / FLAC / WAV / OGG`) را داخل `/data/vi-patch/radio/` یا پوشه‌ی `radio/` روی USB بریزید.
+<ul dir="rtl">
+  <li dir="rtl"><strong>حالت‌های ۶۰ و ۴۰ فریم:</strong> برای عملکرد درست، خروجی <code dir="ltr">120 Hz</code> در تنظیمات کنسول و نمایشگر باید فعال باشد.</li>
+  <li dir="rtl"><strong>فیکس‌های آب‌وهوا:</strong> فقط یکی از حالت‌های فیکس آب‌وهوا را هم‌زمان روشن کنید.</li>
+  <li dir="rtl"><strong>ستاره‌های پلیس:</strong> گزینه‌ی <span dir="ltr">Never Wanted</span> با افزایش یا کاهش ستاره‌ی پلیس متضاد است و پنل این تداخل را خودکار مدیریت می‌کند.</li>
+  <li dir="rtl"><strong>نسبت عریض و زاویه دید:</strong> نسبت‌های <code dir="ltr">21:9</code> و <code dir="ltr">32:9</code> را هم‌زمان با تنظیم <code dir="ltr">FOV %</code> سوم‌شخص فعال نکنید.</li>
+  <li dir="rtl"><strong>رادیو اختصاصی:</strong> فایل‌های صوتی (<code dir="ltr">MP3 / FLAC / WAV / OGG</code>) را داخل <code dir="ltr">/data/vi-patch/radio/</code> یا پوشه‌ی <code dir="ltr">radio/</code> روی فلش <span dir="ltr">USB</span> بریزید.</li>
+</ul>
 
-### تایید صحت فایل انتشار (v1.2.1)
+<h3 dir="rtl">تایید صحت فایل انتشار (<span dir="ltr">v1.2.1</span>)</h3>
 
-| فایل | حجم | SHA-256 |
-| :--- | :---: | :--- |
-| `GTAVI_CustomPatch_v1.2.1.elf` | `804,280 B` | `2A6205F279979288A45BA26EB4367F801970949C3821407CBE5A67A17B7D6AE3` |
+<table dir="rtl">
+  <thead>
+    <tr>
+      <th dir="rtl" align="right">فایل</th>
+      <th dir="rtl" align="right">حجم</th>
+      <th dir="rtl" align="right">هش <span dir="ltr">SHA-256</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td dir="ltr" align="left"><code>GTAVI_CustomPatch_v1.2.1.elf</code></td>
+      <td dir="ltr" align="left">804,280 B</td>
+      <td dir="ltr" align="left"><code>2A6205F279979288A45BA26EB4367F801970949C3821407CBE5A67A17B7D6AE3</code></td>
+    </tr>
+  </tbody>
+</table>
 
-پیش از انتقال به کنسول می‌توانید هش فایل را با [`SHA256SUMS.txt`](SHA256SUMS.txt) تطبیق دهید.
+<p dir="rtl">پیش از انتقال به کنسول می‌توانید هش فایل را با <a href="SHA256SUMS.txt"><code dir="ltr">SHA256SUMS.txt</code></a> تطبیق دهید.</p>
 
-### ارتباط و حمایت
+<h3 dir="rtl">ارتباط و حمایت</h3>
 
-- **تلگرام:** [@Pooya_p_n1](https://t.me/Pooya_p_n1)
-- **اینستاگرام:** [@pouya_p_n](https://instagram.com/pouya_p_n)
-- **کانال آپدیت‌ها (محل انتشار نسخه‌ها):** [@vortexplay3](https://t.me/vortexplay3)
+<ul dir="rtl">
+  <li dir="rtl"><strong>تلگرام:</strong> <a href="https://t.me/Pooya_p_n1"><span dir="ltr">@Pooya_p_n1</span></a></li>
+  <li dir="rtl"><strong>اینستاگرام:</strong> <a href="https://instagram.com/pouya_p_n"><span dir="ltr">@pouya_p_n</span></a></li>
+  <li dir="rtl"><strong>کانال آپدیت‌ها (فقط محل انتشار نسخه‌ها):</strong> <a href="https://t.me/vortexplay3"><span dir="ltr">@vortexplay3</span></a></li>
+</ul>
 
-در صورت تمایل برای حمایت اختیاری از ادامه‌ی آپدیت‌ها:
+<p dir="rtl">در صورت تمایل برای حمایت اختیاری از ادامه‌ی آپدیت‌ها:</p>
 
-- **USDT — BSC (BEP-20):** `0x3882FB2A171BE4Cf2EE70Bb6B894746dd21A8009`
-- **USDT — Solana (SPL):** `BEcjiAww67bwri38VmV1WP7sXy7pX69n1gfQvfJZSHaq`
+<ul dir="rtl">
+  <li dir="rtl"><strong>شبکه‌ی <span dir="ltr">USDT — BSC (BEP-20)</span>:</strong> <code dir="ltr">0x3882FB2A171BE4Cf2EE70Bb6B894746dd21A8009</code></li>
+  <li dir="rtl"><strong>شبکه‌ی <span dir="ltr">USDT — Solana (SPL)</span>:</strong> <code dir="ltr">BEcjiAww67bwri38VmV1WP7sXy7pX69n1gfQvfJZSHaq</code></li>
+</ul>
 
-### قدردانی
+<h3 dir="rtl">قدردانی</h3>
 
-این پروژه بر پایه‌ی **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** و تلاش توسعه‌دهندگان صحنه‌ی PS5 ساخته شده است:
-[illusionyy](https://github.com/illusionyy/ps-patch-system)، [Eizovoid](https://github.com/Eizovoid/gta-vi-ps5-patches)، [idarius](https://github.com/idarius)، [TaPiOn-](https://github.com/TaPiOn-)، Criminal، [HSgod](https://github.com/HSgod/ps5-fpsunlocker-gta6)، [OverkillLabs3](https://github.com/OverkillLabs3)، [Kemerd](https://github.com/Kemerd/Broadside-RT)، [SoftCastleCode](https://github.com/SoftCastleCode)، [Swordpdf](https://github.com/Swordpdf/ps5-mvfg)، [mackron](https://github.com/mackron/dr_libs)، Sean Barrett، [gfgerard](https://github.com/gfgerard/Gyro4All) و [lowbit](https://github.com/lowbit).
+<p dir="rtl">این پروژه بر پایه‌ی <a href="https://github.com/ZiZc3/VI-Patch"><span dir="ltr"><strong>ZiZc3/VI-Patch</strong></span></a> و کار توسعه‌دهندگان صحنه‌ی <span dir="ltr">PS5</span> ساخته شده است: <span dir="ltr"><a href="https://github.com/illusionyy/ps-patch-system">illusionyy</a>, <a href="https://github.com/Eizovoid/gta-vi-ps5-patches">Eizovoid</a>, <a href="https://github.com/idarius">idarius</a>, <a href="https://github.com/TaPiOn-">TaPiOn-</a>, Criminal, <a href="https://github.com/HSgod/ps5-fpsunlocker-gta6">HSgod</a>, <a href="https://github.com/OverkillLabs3">OverkillLabs3</a>, <a href="https://github.com/Kemerd/Broadside-RT">Kemerd</a>, <a href="https://github.com/SoftCastleCode">SoftCastleCode</a>, <a href="https://github.com/Swordpdf/ps5-mvfg">Swordpdf</a>, <a href="https://github.com/mackron/dr_libs">mackron</a>, Sean Barrett, <a href="https://github.com/gfgerard/Gyro4All">gfgerard</a>, <a href="https://github.com/lowbit">lowbit</a></span>.</p>
 
 </div>
