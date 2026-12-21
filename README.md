@@ -7,9 +7,9 @@
 
 <p align="center">
   <code>PPSA38500</code> &nbsp;&middot;&nbsp;
-  <code>Game v01.002.002</code> &nbsp;&middot;&nbsp;
+  <code>Game v01.002.001</code> &nbsp;&middot;&nbsp;
   <code>PS5 FW 11.60</code> &nbsp;&middot;&nbsp;
-  <code>Release v1.2.1</code>
+  <code>Release v1.6.0</code>
 </p>
 
 <p align="center">
@@ -32,33 +32,42 @@
 
 **GTA VI CustomPatch** is a fork of [ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch) that packages the PS5 patches for **Grand Theft Auto VI (`PPSA38500`)** into a single standalone `.elf` payload with a built-in offline Web Control Panel.
 
-Instead of editing config files over FTP every time you want to flip a patch, you can toggle all 49 options directly from the PS5 WebKit2 browser with your DualSense controller (or from your phone/PC on the same local network). Settings are saved on the console and reloaded automatically whenever the game starts.
+Instead of editing config files over FTP every time you want to flip a patch, you can toggle all **80 options** directly from the PS5 WebKit2 browser with your DualSense controller (or from your phone/PC on the same local network). Settings are saved on the console and reloaded automatically whenever the game starts.
 
 ### Requirements
 
 - **Console:** PS5 on firmware **11.60** with a payload loader (such as `ps5_autoloader` or any ELF loader)
-- **Game:** Grand Theft Auto VI (`PPSA38500`), version **01.002.002**
-- **Build:** Standard standalone payload (`GTAVI_CustomPatch_v1.2.1.elf`)
+- **Game:** Grand Theft Auto VI (`PPSA38500`), version **01.002.001**
+- **Build:** Standard standalone payload (`GTAVI_CustomPatch_v1.6.0.elf`)
 
-### What's Included in v1.2.1
+### What's New in v1.6.0 (Final)
+
+- **Web Panel Sync (80 Toggles):** Added master toggle controls for `full_restore_hotkey`, `reveal_map_hotkey`, and `vehicle_spawner` on the web panel (port `47972`).
+- **Updated Controller Shortcuts:** `Full Restore` moved to `R3 + D-pad Left` and `Reveal Map` moved to `R3 + D-pad Up`.
+- **Zero-Conflict Compatibility with Standalone Persian Subtitles:**
+  - Relocated `unlock_hidden_lines` caves out of shared memory page `0x0e7c4000` into `CP_OWN_BLOCK` (zero overlap with subtitle state `0x0e7c7f00`).
+  - Added lightweight subtitle lock-wait (`UDP 47261` &amp; `UDP 47262`) + pure `mdbg` write on `ui_chain` to prevent `mprotect` race conditions with `GTA-VI-RushTeam.elf` and `GTA-VI-PS5-Persian-Patch-v1.3.0.elf`.
+
+### Included Features
 
 - **Offline Web Control Panel (`http://127.0.0.1:47972`):** Opens automatically on the PS5 browser (can be toggled off) and works from any phone or PC on your LAN via `http://<PS5-IP>:47972`. Full DualSense D-pad support and a one-button recommended preset.
-- **Essential Fixes:** Full Weather Fix (181-day cycle), Classic Weather Fix, XML Story Weather Fix, Sky & Edge Lighting Fix, Close Game Fix (`CE-108255-1`).
-- **Frame Rate, Resolution & PS5 Pro:** `60 FPS`, `40 FPS`, `1080p` and `720p` render targets, PS5 Pro `PSSR` and `TAA` presets.
-- **Visuals, Aspect Ratio & Color Filters:** Toggle Motion Blur, Depth of Field, Vignette, Dark Edges, Bloom, and Lens Flare; `21:9` and `32:9` Ultrawide; custom `FOV %`; 11 live Color Filters with `0–10` strength control.
-- **Camera & Controls:** First-Person view, Freecam, Disable Camera Shake, Gyro Aim.
-- **Gameplay, Cheats & Live Wanted Controls:** Dismemberment (with chance `%`), Gore on dead NPCs, Unlock Hidden Settings, Skip Intro Logo, Uncensored patch, Unlimited Cash (`$20,000`), No Money Decrease, Max Relationship, Professional Criminal Profile, Max Strength / Cardio / Focus, Never Wanted, and live `+1 / -1` Wanted Star hotkeys.
-- **Character & Appearance:** Clothing toggle, Mandy replaces Lucia, Vicky replaces Lucia.
+- **Essential Fixes:** Full Weather Fix (181-day cycle), Classic Weather Fix, XML Story Weather Fix, Sky &amp; Edge Lighting Fix, Close Game Fix (`CE-108255-1`).
+- **Frame Rate, Resolution &amp; PS5 Pro:** `60 FPS`, `40 FPS`, `1080p` and `720p` render targets, PS5 Pro `PSSR` and `TAA` presets.
+- **Visuals, Aspect Ratio &amp; Color Filters:** Toggle Motion Blur, Depth of Field, Vignette, Dark Edges, Bloom, and Lens Flare; `21:9` and `32:9` Ultrawide; custom `FOV %`; 11 live Color Filters with `0–10` strength control.
+- **Camera &amp; Controls:** First-Person view, Freecam, Disable Camera Shake, Gyro Aim.
+- **Gameplay, Cheats &amp; Live Wanted Controls:** Dismemberment (with chance `%`), Gore on dead NPCs, Unlock Hidden Settings, Skip Intro Logo, Uncensored patch, Unlimited Cash (`$20,000`), No Money Decrease, Max Relationship, Professional Criminal Profile, Max Strength / Cardio / Focus, Never Wanted, and live `+1 / -1` Wanted Star hotkeys.
+- **327-Vehicle Spawner &amp; Quick Utilities:** Spawn vehicles directly in front of the player via Web UI or in-game DualSense QuickHUD (`R1 + D-pad / □`), Full Restore hotkey, and Reveal Map hotkey.
+- **Character &amp; Appearance:** Clothing toggle, Mandy replaces Lucia, Vicky replaces Lucia.
 - **Custom In-Game Radio:** Play your own `MP3`, `FLAC`, `WAV`, or `OGG` tracks from `/data/vi-patch/radio/` or `usbX/radio/` on the Custom radio station (with volume `0–10` and car-only mode).
 
-### Installation & Usage
+### Installation &amp; Usage
 
-1. Download **`GTAVI_CustomPatch_v1.2.1.elf`** from the [Releases](https://github.com/Pouyapn/GTAVI_CustomPatch/releases) page.
+1. Download **`GTAVI_CustomPatch_v1.6.0.elf`** from the [Releases](https://github.com/Pouyapn/GTAVI_CustomPatch/releases/latest) page.
 2. Copy the `.elf` file to `/data/ps5_autoloader/` (or send it with your preferred PS5 payload loader).
 3. Launch the payload. You will see a PS5 notification once it is ready, and the control panel will open at `http://127.0.0.1:47972`.
 4. Pick your patches, press **`□`** (or **Save**), then launch GTA VI. Your config is stored at `/data/gtavi_custom/config.txt` and applied automatically on every game launch.
 
-### Controls & Hotkeys
+### Controls &amp; Hotkeys
 
 **Inside the Web Control Panel (DualSense / Keyboard):**
 
@@ -74,33 +83,37 @@ Instead of editing config files over FTP every time you want to flip a patch, yo
 
 | Combo | Function |
 | :--- | :--- |
+| `R3 + D-pad Left` | Full Restore (health, armor &amp; vehicle) |
+| `R3 + D-pad Up` | Toggle Reveal Map (Fog of War) |
 | `R3 + D-pad Right` | Toggle First-Person view |
+| `L3 + R3` | Toggle Freecam |
+| `R1 + D-pad / □` | Vehicle Spawner QuickHUD (327 vehicles) |
 | `L3 + D-pad Up` | Increase Wanted Level (`+1` star) |
 | `L3 + D-pad Down` | Decrease Wanted Level (`-1` star) |
 | `Hold D-pad Down + R3` | Toggle Clothing |
 | `Station Wheel` | Switch to Custom Radio station |
 
-### Notes & Quick Troubleshooting
+### Notes &amp; Compatibility
 
+- **Standalone Persian Subtitles:** If you use `GTA-VI-RushTeam.elf` or `GTA-VI-PS5-Persian-Patch-v1.3.0.elf`, run them alongside this Standard build (`GTAVI_CustomPatch_v1.6.0.elf`).
+- **Avoid `RushTeam-patch luncher 5.elf`:** Do **not** run `RushTeam-patch luncher 5.elf` alongside `v1.6.0` — it contains an embedded copy of old `v1.2.1` that conflicts on port `47972` and game hooks.
 - **60 FPS / 40 FPS:** Requires 120 Hz output enabled on your PS5/display.
 - **Weather Fixes:** Enable only one weather fix mode at a time (`Full`, `Classic`, or `XML Story`).
 - **Wanted Controls:** `Never Wanted` cannot be active at the same time as `+1 / -1` Wanted Star controls; the panel handles conflicts automatically.
 - **Ultrawide vs FOV:** Avoid enabling `21:9` / `32:9` together with custom third-person `FOV %`.
 - **Custom Radio:** Place audio files (`MP3 / FLAC / WAV / OGG`) in `/data/vi-patch/radio/` or on a USB drive inside `radio/`.
 
-### Release Verification (v1.2.1)
+### Release Verification (v1.6.0)
 
 | File | Size | SHA-256 |
 | :--- | :---: | :--- |
-| `GTAVI_CustomPatch_v1.2.1.elf` | `804,144 B` | `107C8D82FD6EB35B0A8E27F34F1F7F39CCD4EC54D7ED868AF02970B2E2E0EF43` |
+| `GTAVI_CustomPatch_v1.6.0.elf` | `1,787,272 B` | `e80ef6069aacfc628acd425625d71f9e76e738b11346a3741316c4b926eb23b6` |
 
-Check [`SHA256SUMS.txt`](SHA256SUMS.txt) to verify your download before copying it to the console.
-
-### Contact & Support
+### Contact &amp; Support
 
 - **Telegram:** [@Pooya_p_n1](https://t.me/Pooya_p_n1)
 - **Instagram:** [@pouya_p_n](https://instagram.com/pouya_p_n)
-- **Updates Channel (releases & updates only):** [@vortexplay3](https://t.me/vortexplay3)
+- **Updates Channel (releases &amp; updates only):** [@vortexplay3](https://t.me/vortexplay3)
 
 If this project is useful to you and you want to support future updates (completely optional):
 
@@ -123,24 +136,33 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
 
 <p dir="rtl">پروژه‌ی <span dir="ltr"><strong>GTA VI CustomPatch</strong></span> فورک شخصی‌سازی‌شده‌ی <a href="https://github.com/ZiZc3/VI-Patch"><span dir="ltr">ZiZc3/VI-Patch</span></a> برای بازی <span dir="ltr"><strong>Grand Theft Auto VI</strong></span> با کد <code dir="ltr">PPSA38500</code> روی کنسول <span dir="ltr">PS5</span> است که تمام پچ‌ها را در یک فایل <code dir="ltr">.elf</code> مستقل همراه با <strong>پنل کنترل وب آفلاین</strong> در اختیارتان می‌گذارد.</p>
 
-<p dir="rtl">به‌جای ویرایش دستی فایل‌های متنی از طریق <span dir="ltr">FTP</span>، می‌توانید هر ۴۹ گزینه را مستقیماً داخل مرورگر <span dir="ltr">PS5</span> با دسته‌ی <span dir="ltr">DualSense</span> (یا از روی گوشی و کامپیوتر در همان شبکه محلی) روشن و خاموش کنید. تنظیمات روی کنسول ذخیره می‌شوند و در هر بار اجرای بازی به‌صورت خودکار اعمال خواهند شد.</p>
+<p dir="rtl">به‌جای ویرایش دستی فایل‌های متنی از طریق <span dir="ltr">FTP</span>، می‌توانید هر <strong>۸۰ گزینه</strong> را مستقیماً داخل مرورگر <span dir="ltr">PS5</span> با دسته‌ی <span dir="ltr">DualSense</span> (یا از روی گوشی و کامپیوتر در همان شبکه محلی) روشن و خاموش کنید. تنظیمات روی کنسول ذخیره می‌شوند و در هر بار اجرای بازی به‌صورت خودکار اعمال خواهند شد.</p>
 
 <h3 dir="rtl">پیش‌نیازها</h3>
 
 <ul dir="rtl">
   <li dir="rtl"><strong>کنسول:</strong> <span dir="ltr">PS5</span> با فریم‌ور <code dir="ltr">11.60</code> و پیلودلودر (مثل <code dir="ltr">ps5_autoloader</code> یا هر ابزار ارسال <span dir="ltr">ELF</span>)</li>
-  <li dir="rtl"><strong>نسخه‌ی بازی:</strong> <span dir="ltr">Grand Theft Auto VI</span> با کد <code dir="ltr">PPSA38500</code> و آپدیت <code dir="ltr">01.002.002</code></li>
-  <li dir="rtl"><strong>فایل انتشار:</strong> نسخه‌ی استاندارد با نام <code dir="ltr">GTAVI_CustomPatch_v1.2.1.elf</code></li>
+  <li dir="rtl"><strong>نسخه‌ی بازی:</strong> <span dir="ltr">Grand Theft Auto VI</span> با کد <code dir="ltr">PPSA38500</code> و آپدیت <code dir="ltr">01.002.001</code></li>
+  <li dir="rtl"><strong>فایل انتشار:</strong> نسخه‌ی استاندارد با نام <code dir="ltr">GTAVI_CustomPatch_v1.6.0.elf</code></li>
 </ul>
 
-<h3 dir="rtl">قابلیت‌های نسخه‌ی <span dir="ltr">v1.2.1</span></h3>
+<h3 dir="rtl">تغییرات نسخه‌ی نهایی (<span dir="ltr">v1.6.0</span>)</h3>
 
 <ul dir="rtl">
-  <li dir="rtl"><strong>پنل وب آفلاین:</strong> پس از اجرا روی آدرس <code dir="ltr">http://127.0.0.1:47972</code> در مرورگر کنسول باز می‌شود (قابل غیرفعال‌سازی) و از گوشی یا کامپیوتر در شبکه محلی با آدرس <code dir="ltr">http://&lt;PS5-IP&gt;:47972</code> هم در دسترس است. دارای کنترل کامل با جهت‌های دسته و دکمه‌ی تنظیمات پیشنهادی.</li>
+  <li dir="rtl"><strong>همگام‌سازی پنل وب (۸۰ گزینه):</strong> دکمه‌های اصلی خاموش و روشن برای <code dir="ltr">full_restore_hotkey</code>، <code dir="ltr">reveal_map_hotkey</code> و <code dir="ltr">vehicle_spawner</code> روی پورت <code dir="ltr">47972</code> اضافه شده‌اند.</li>
+  <li dir="rtl"><strong>شورتکات‌های جدید دسته:</strong> شورتکات بازیابی کامل به <code dir="ltr">R3 + D-pad Left</code> و شورتکات حذف یا بازگشت مه نقشه به <code dir="ltr">R3 + D-pad Up</code> منتقل شده‌اند.</li>
+  <li dir="rtl"><strong>سازگاری بدون تداخل با فارسی‌سازهای تکی:</strong> فضای <code dir="ltr">unlock_hidden_lines</code> از صفحه‌ی مشترک <code dir="ltr">0x0e7c4000</code> به محدوده‌ی امن <code dir="ltr">CP_OWN_BLOCK</code> منتقل شده (صفر همپوشانی با وضعیت زیرنویس در <code dir="ltr">0x0e7c7f00</code>) و مکانیزم انتظار سبک روی قفل <code dir="ltr">UDP 47261</code> و <code dir="ltr">UDP 47262</code> همراه با نوشتن خالص <code dir="ltr">mdbg</code> برای جلوگیری از تداخل با <code dir="ltr">GTA-VI-RushTeam.elf</code> و <code dir="ltr">GTA-VI-PS5-Persian-Patch-v1.3.0.elf</code> اضافه شده است.</li>
+</ul>
+
+<h3 dir="rtl">قابلیت‌های کلیدی</h3>
+
+<ul dir="rtl">
+  <li dir="rtl"><strong>پنل وب آفلاین:</strong> پس از اجرا روی آدرس <code dir="ltr">http://127.0.0.1:47972</code> در مرورگر کنسول باز می‌شود (قابل غیرفعال‌سازی) و از گوشی یا کامپیوتر در شبکه محلی با آدرس <code dir="ltr">http://&lt;PS5-IP&gt;:47972</code> هم در دسترس است.</li>
   <li dir="rtl"><strong>فیکس‌های ضروری:</strong> فیکس کامل آب‌وهوا (چرخه‌ی ۱۸۱ روزه)، فیکس کلاسیک آب‌وهوا، فیکس آب‌وهوا با حالت <span dir="ltr">XML Story</span>، فیکس آسمان و روشنایی کناری، و فیکس بستن بازی برای خطای <code dir="ltr">CE-108255-1</code>.</li>
   <li dir="rtl"><strong>فریم‌ریت، وضوح و <span dir="ltr">PS5 Pro</span>:</strong> حالت‌های <code dir="ltr">60 FPS</code> و <code dir="ltr">40 FPS</code>، وضوح رندر <code dir="ltr">1080p</code> و <code dir="ltr">720p</code>، و پروفایل‌های <code dir="ltr">PS5 Pro (PSSR)</code> و <code dir="ltr">PS5 Pro (TAA)</code>.</li>
   <li dir="rtl"><strong>گرافیک، نسبت تصویر و فیلتر رنگ:</strong> حذف تاری حرکت، تاری پس‌زمینه، وینیت، لبه‌های تیره، درخشش (<span dir="ltr">Bloom</span>) و بازتاب لنز؛ نسبت‌های عریض <code dir="ltr">21:9</code> و <code dir="ltr">32:9</code>؛ تنظیم زاویه دید (<code dir="ltr">FOV %</code>)؛ ۱۱ فیلتر رنگ زنده با تنظیم شدت از ۰ تا ۱۰.</li>
   <li dir="rtl"><strong>دوربین و کنترل‌ها:</strong> نمای اول‌شخص، دوربین آزاد (<span dir="ltr">Freecam</span>)، حذف لرزش دوربین و نشانه‌گیری با ژیروسکوپ (<span dir="ltr">Gyro Aim</span>).</li>
+  <li dir="rtl"><strong>اسپانر ۳۲۷ وسیله نقلیه و ابزار سریع:</strong> اسپان خودرو بیرون و جلوی کاراکتر از پنل وب یا داخل بازی با <code dir="ltr">R1 + D-pad / □</code>، همراه با شورتکات بازیابی کامل و حذف مه نقشه.</li>
   <li dir="rtl"><strong>گیم‌پلی، چیت‌ها و کنترل زنده‌ی پلیس:</strong> قطع عضو در انفجار (با درصد احتمال)، خون و آسیب روی اجساد، باز کردن تنظیمات مخفی منو، رد کردن لوگوی شروع، حذف سانسور، پول نامحدود (<code dir="ltr">$20,000</code>)، جلوگیری از کاهش پول، حداکثر رابطه، پروفایل جنایی حرفه‌ای، حداکثر قدرت/استقامت/تمرکز، حالت بدون پلیس (<span dir="ltr">Never Wanted</span>) و تغییر زنده‌ی ستاره‌های پلیس (<code dir="ltr">+1 / -1</code> ستاره).</li>
   <li dir="rtl"><strong>کاراکتر و ظاهر:</strong> تغییر وضعیت لباس و جایگزینی کاراکتر <span dir="ltr">Mandy</span> یا <span dir="ltr">Vicky</span> به‌جای <span dir="ltr">Lucia</span>.</li>
   <li dir="rtl"><strong>رادیو اختصاصی داخل بازی:</strong> پخش فایل‌های <code dir="ltr">MP3</code>، <code dir="ltr">FLAC</code>، <code dir="ltr">WAV</code> و <code dir="ltr">OGG</code> از مسیر <code dir="ltr">/data/vi-patch/radio/</code> یا پوشه‌ی <code dir="ltr">radio/</code> روی فلش <span dir="ltr">USB</span> روی ایستگاه <span dir="ltr">Custom</span> (با کنترل صدا از ۰ تا ۱۰ و گزینه‌ی پخش فقط داخل خودرو).</li>
@@ -149,9 +171,9 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
 <h3 dir="rtl">نصب و اجرا</h3>
 
 <ol dir="rtl">
-  <li dir="rtl">فایل <code dir="ltr">GTAVI_CustomPatch_v1.2.1.elf</code> را از بخش <a href="https://github.com/Pouyapn/GTAVI_CustomPatch/releases">انتشارها (<span dir="ltr">Releases</span>)</a> دانلود کنید.</li>
+  <li dir="rtl">فایل <code dir="ltr">GTAVI_CustomPatch_v1.6.0.elf</code> را از بخش <a href="https://github.com/Pouyapn/GTAVI_CustomPatch/releases/latest">انتشارها (<span dir="ltr">Releases</span>)</a> دانلود کنید.</li>
   <li dir="rtl">فایل را در مسیر <code dir="ltr">/data/ps5_autoloader/</code> کپی کنید یا با پیلودلودر دلخواه به کنسول بفرستید.</li>
-  <li dir="rtl">پس از اجرا، نوتیفیکیشن آماده بودن روی <span dir="ltr">PS5</span> نمایش داده می‌شود و پنل وب روی آدرس <code dir="ltr">http://127.0.0.1:47972</code> باز می‌گردد.</li>
+  <li dir="rtl">پس از اجرا، نوتیفیکیشن آماده بودن روی <span dir="ltr">PS5</span> نمایش داده می‌شود و پنل وب روی آدرس <code dir="ltr">http://127.0.0.1:47972</code> باز خواهد شد.</li>
   <li dir="rtl">گزینه‌های دلخواه را انتخاب کنید، دکمه‌ی <strong>مربع (<code dir="ltr">□</code>)</strong> یا «ذخیره تنظیمات» را بزنید و وارد بازی شوید. تنظیمات در مسیر <code dir="ltr">/data/gtavi_custom/config.txt</code> ذخیره شده و در هر بار اجرای بازی خودکار اعمال می‌شوند.</li>
 </ol>
 
@@ -201,8 +223,24 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
   </thead>
   <tbody>
     <tr>
+      <td dir="ltr" align="left"><code>R3 + D-pad Left</code></td>
+      <td dir="rtl" align="right">بازیابی کامل جان، آرمور و خودرو</td>
+    </tr>
+    <tr>
+      <td dir="ltr" align="left"><code>R3 + D-pad Up</code></td>
+      <td dir="rtl" align="right">حذف یا بازگشت مه نقشه</td>
+    </tr>
+    <tr>
       <td dir="ltr" align="left"><code>R3 + D-pad Right</code></td>
       <td dir="rtl" align="right">تغییر به نمای اول‌شخص</td>
+    </tr>
+    <tr>
+      <td dir="ltr" align="left"><code>L3 + R3</code></td>
+      <td dir="rtl" align="right">دوربین آزاد (<span dir="ltr">Freecam</span>)</td>
+    </tr>
+    <tr>
+      <td dir="ltr" align="left"><code>R1 + D-pad / □</code></td>
+      <td dir="rtl" align="right">اسپانر ۳۲۷ وسیله نقلیه داخل بازی</td>
     </tr>
     <tr>
       <td dir="ltr" align="left"><code>L3 + D-pad Up</code></td>
@@ -223,9 +261,11 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
   </tbody>
 </table>
 
-<h3 dir="rtl">نکات مهم و عیب‌یابی کوتاه</h3>
+<h3 dir="rtl">نکات مهم و سازگاری</h3>
 
 <ul dir="rtl">
+  <li dir="rtl"><strong>فارسی‌سازهای تکی:</strong> در صورت استفاده از <code dir="ltr">GTA-VI-RushTeam.elf</code> یا <code dir="ltr">GTA-VI-PS5-Persian-Patch-v1.3.0.elf</code> می‌توانید آن‌ها را هم‌زمان با این نسخه‌ی استاندارد (<code dir="ltr">GTAVI_CustomPatch_v1.6.0.elf</code>) اجرا کنید.</li>
+  <li dir="rtl"><strong>هشدار مهم:</strong> فایل <code dir="ltr">RushTeam-patch luncher 5.elf</code> را به‌هیچ‌وجه هم‌زمان با <code dir="ltr">v1.6.0</code> اجرا نکنید؛ چون داخل آن کپی قدیمی <code dir="ltr">v1.2.1</code> قرار دارد و روی پورت <code dir="ltr">47972</code> و هوک‌های بازی تداخل ایجاد می‌کند.</li>
   <li dir="rtl"><strong>حالت‌های ۶۰ و ۴۰ فریم:</strong> برای عملکرد درست، خروجی <code dir="ltr">120 Hz</code> در تنظیمات کنسول و نمایشگر باید فعال باشد.</li>
   <li dir="rtl"><strong>فیکس‌های آب‌وهوا:</strong> فقط یکی از حالت‌های فیکس آب‌وهوا را هم‌زمان روشن کنید.</li>
   <li dir="rtl"><strong>ستاره‌های پلیس:</strong> گزینه‌ی <span dir="ltr">Never Wanted</span> با افزایش یا کاهش ستاره‌ی پلیس متضاد است و پنل این تداخل را خودکار مدیریت می‌کند.</li>
@@ -233,7 +273,7 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
   <li dir="rtl"><strong>رادیو اختصاصی:</strong> فایل‌های صوتی (<code dir="ltr">MP3 / FLAC / WAV / OGG</code>) را داخل <code dir="ltr">/data/vi-patch/radio/</code> یا پوشه‌ی <code dir="ltr">radio/</code> روی فلش <span dir="ltr">USB</span> بریزید.</li>
 </ul>
 
-<h3 dir="rtl">تایید صحت فایل انتشار (<span dir="ltr">v1.2.1</span>)</h3>
+<h3 dir="rtl">تایید صحت فایل انتشار (<span dir="ltr">v1.6.0</span>)</h3>
 
 <table dir="rtl">
   <thead>
@@ -245,14 +285,12 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
   </thead>
   <tbody>
     <tr>
-      <td dir="ltr" align="left"><code>GTAVI_CustomPatch_v1.2.1.elf</code></td>
-      <td dir="ltr" align="left">804,144 B</td>
-      <td dir="ltr" align="left"><code>107C8D82FD6EB35B0A8E27F34F1F7F39CCD4EC54D7ED868AF02970B2E2E0EF43</code></td>
+      <td dir="ltr" align="left"><code>GTAVI_CustomPatch_v1.6.0.elf</code></td>
+      <td dir="ltr" align="left">1,787,272 B</td>
+      <td dir="ltr" align="left"><code>e80ef6069aacfc628acd425625d71f9e76e738b11346a3741316c4b926eb23b6</code></td>
     </tr>
   </tbody>
 </table>
-
-<p dir="rtl">پیش از انتقال به کنسول می‌توانید هش فایل را با <a href="SHA256SUMS.txt"><code dir="ltr">SHA256SUMS.txt</code></a> تطبیق دهید.</p>
 
 <h3 dir="rtl">ارتباط و حمایت</h3>
 
