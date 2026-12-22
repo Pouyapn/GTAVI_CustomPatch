@@ -9,7 +9,7 @@
   <code>PPSA38500</code> &nbsp;&middot;&nbsp;
   <code>Game v01.002.001</code> &nbsp;&middot;&nbsp;
   <code>PS5 FW 11.60</code> &nbsp;&middot;&nbsp;
-  <code>Release v1.6.0</code>
+  <code>Release v1.6.3</code>
 </p>
 
 <p align="center">
@@ -38,15 +38,14 @@ Instead of editing config files over FTP every time you want to flip a patch, yo
 
 - **Console:** PS5 on firmware **11.60** with a payload loader (such as `ps5_autoloader` or any ELF loader)
 - **Game:** Grand Theft Auto VI (`PPSA38500`), version **01.002.001**
-- **Build:** Standard standalone payload (`GTAVI_CustomPatch_v1.6.0.elf`)
+- **Build:** Standard standalone payload (`GTAVI_CustomPatch_v1.6.3.elf`)
 
-### What's New in v1.6.0 (Final)
+### What's New in v1.6.3 (Standard)
 
-- **Web Panel Sync (80 Toggles):** Added master toggle controls for `full_restore_hotkey`, `reveal_map_hotkey`, and `vehicle_spawner` on the web panel (port `47972`).
-- **Updated Controller Shortcuts:** `Full Restore` moved to `R3 + D-pad Left` and `Reveal Map` moved to `R3 + D-pad Up`.
-- **Zero-Conflict Compatibility with Standalone Persian Subtitles:**
-  - Relocated `unlock_hidden_lines` caves out of shared memory page `0x0e7c4000` into `CP_OWN_BLOCK` (zero overlap with subtitle state `0x0e7c7f00`).
-  - Added lightweight subtitle lock-wait (`UDP 47261` &amp; `UDP 47262`) + pure `mdbg` write on `ui_chain` to prevent `mprotect` race conditions with `GTA-VI-RushTeam.elf` and `GTA-VI-PS5-Persian-Patch-v1.3.0.elf`.
+- **Safer Browser Auto-Open (`web_auto_open`):** Added a non-blocking `4`-second delay on daemon startup, auto-cancel if the game is already running, notification fallback on browser API error, and a close-browser warning banner in the Web UI.
+- **Standalone Persian Subtitle Compatibility:** Removed transient `bind()` on `UDP 47261` and `UDP 47262` so `GTA-VI-PS5-Persian-Patch-v1.3.0.elf` and `GTA-VI-RushTeam.elf` never hit `EADDRINUSE` or exit silently (verified via `Unicorn 2.1.4` with `0` byte collisions).
+- **Updated &amp; Separated Controller Shortcuts:** `Full Restore` on `R3 + Circle` (Modifier-First), `Freecam` on `R3 + D-pad Left`, `First Person` on `R3 + D-pad Right`, `Game Focus` on `L3 + R3`, and `Reveal Map` on `R3 + D-pad Up` (Modifier-First).
+- **Fast Patch Notification:** Preserved the fast patch-applied notification timer (`v1.5.8` style).
 
 ### Included Features
 
@@ -62,7 +61,7 @@ Instead of editing config files over FTP every time you want to flip a patch, yo
 
 ### Installation &amp; Usage
 
-1. Download **`GTAVI_CustomPatch_v1.6.0.elf`** from the [Releases](https://github.com/Pouyapn/GTAVI_CustomPatch/releases/latest) page.
+1. Download **`GTAVI_CustomPatch_v1.6.3.elf`** from the [Releases](https://github.com/Pouyapn/GTAVI_CustomPatch/releases/latest) page.
 2. Copy the `.elf` file to `/data/ps5_autoloader/` (or send it with your preferred PS5 payload loader).
 3. Launch the payload. You will see a PS5 notification once it is ready, and the control panel will open at `http://127.0.0.1:47972`.
 4. Pick your patches, press **`□`** (or **Save**), then launch GTA VI. Your config is stored at `/data/gtavi_custom/config.txt` and applied automatically on every game launch.
@@ -83,10 +82,11 @@ Instead of editing config files over FTP every time you want to flip a patch, yo
 
 | Combo | Function |
 | :--- | :--- |
-| `R3 + D-pad Left` | Full Restore (health, armor &amp; vehicle) |
+| `R3 + Circle` | Full Restore (health, armor &amp; vehicle, Modifier-First) |
 | `R3 + D-pad Up` | Toggle Reveal Map (Fog of War) |
 | `R3 + D-pad Right` | Toggle First-Person view |
-| `L3 + R3` | Toggle Freecam |
+| `R3 + D-pad Left` | Toggle Freecam |
+| `L3 + R3` | Game Focus (`inf_focus`) |
 | `R1 + D-pad / □` | Vehicle Spawner QuickHUD (327 vehicles) |
 | `L3 + D-pad Up` | Increase Wanted Level (`+1` star) |
 | `L3 + D-pad Down` | Decrease Wanted Level (`-1` star) |
@@ -95,19 +95,19 @@ Instead of editing config files over FTP every time you want to flip a patch, yo
 
 ### Notes &amp; Compatibility
 
-- **Standalone Persian Subtitles:** If you use `GTA-VI-RushTeam.elf` or `GTA-VI-PS5-Persian-Patch-v1.3.0.elf`, run them alongside this Standard build (`GTAVI_CustomPatch_v1.6.0.elf`).
-- **Avoid `RushTeam-patch luncher 5.elf`:** Do **not** run `RushTeam-patch luncher 5.elf` alongside `v1.6.0` — it contains an embedded copy of old `v1.2.1` that conflicts on port `47972` and game hooks.
+- **Standalone Persian Subtitles:** If you use `GTA-VI-RushTeam.elf` or `GTA-VI-PS5-Persian-Patch-v1.3.0.elf`, run them alongside this Standard build (`GTAVI_CustomPatch_v1.6.3.elf`).
+- **Avoid `RushTeam-patch launcher 5.elf`:** Do **not** run `RushTeam-patch launcher 5.elf` alongside `v1.6.3` — it contains an embedded copy of old `v1.2.1` that conflicts on port `47972` and game hooks.
 - **60 FPS / 40 FPS:** Requires 120 Hz output enabled on your PS5/display.
 - **Weather Fixes:** Enable only one weather fix mode at a time (`Full`, `Classic`, or `XML Story`).
 - **Wanted Controls:** `Never Wanted` cannot be active at the same time as `+1 / -1` Wanted Star controls; the panel handles conflicts automatically.
 - **Ultrawide vs FOV:** Avoid enabling `21:9` / `32:9` together with custom third-person `FOV %`.
 - **Custom Radio:** Place audio files (`MP3 / FLAC / WAV / OGG`) in `/data/vi-patch/radio/` or on a USB drive inside `radio/`.
 
-### Release Verification (v1.6.0)
+### Release Verification (v1.6.3)
 
 | File | Size | SHA-256 |
 | :--- | :---: | :--- |
-| `GTAVI_CustomPatch_v1.6.0.elf` | `1,787,272 B` | `e80ef6069aacfc628acd425625d71f9e76e738b11346a3741316c4b926eb23b6` |
+| `GTAVI_CustomPatch_v1.6.3.elf` | `1,787,272 B` | `c06bf7db86a13e5d9550a2b12a192bb4ec263a37eabccbaf69d72599eab431f3` |
 
 ### Contact &amp; Support
 
@@ -143,15 +143,15 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
 <ul dir="rtl">
   <li dir="rtl"><strong>کنسول:</strong> <span dir="ltr">PS5</span> با فریم‌ور <code dir="ltr">11.60</code> و پیلودلودر (مثل <code dir="ltr">ps5_autoloader</code> یا هر ابزار ارسال <span dir="ltr">ELF</span>)</li>
   <li dir="rtl"><strong>نسخه‌ی بازی:</strong> <span dir="ltr">Grand Theft Auto VI</span> با کد <code dir="ltr">PPSA38500</code> و آپدیت <code dir="ltr">01.002.001</code></li>
-  <li dir="rtl"><strong>فایل انتشار:</strong> نسخه‌ی استاندارد با نام <code dir="ltr">GTAVI_CustomPatch_v1.6.0.elf</code></li>
+  <li dir="rtl"><strong>فایل انتشار:</strong> نسخه‌ی استاندارد با نام <code dir="ltr">GTAVI_CustomPatch_v1.6.3.elf</code></li>
 </ul>
 
-<h3 dir="rtl">تغییرات نسخه‌ی نهایی (<span dir="ltr">v1.6.0</span>)</h3>
+<h3 dir="rtl">تغییرات نسخه‌ی <code dir="ltr">v1.6.3</code></h3>
 
 <ul dir="rtl">
-  <li dir="rtl"><strong>همگام‌سازی پنل وب (۸۰ گزینه):</strong> دکمه‌های اصلی خاموش و روشن برای <code dir="ltr">full_restore_hotkey</code>، <code dir="ltr">reveal_map_hotkey</code> و <code dir="ltr">vehicle_spawner</code> روی پورت <code dir="ltr">47972</code> اضافه شده‌اند.</li>
-  <li dir="rtl"><strong>شورتکات‌های جدید دسته:</strong> شورتکات بازیابی کامل به <code dir="ltr">R3 + D-pad Left</code> و شورتکات حذف یا بازگشت مه نقشه به <code dir="ltr">R3 + D-pad Up</code> منتقل شده‌اند.</li>
-  <li dir="rtl"><strong>سازگاری بدون تداخل با فارسی‌سازهای تکی:</strong> فضای <code dir="ltr">unlock_hidden_lines</code> از صفحه‌ی مشترک <code dir="ltr">0x0e7c4000</code> به محدوده‌ی امن <code dir="ltr">CP_OWN_BLOCK</code> منتقل شده (صفر همپوشانی با وضعیت زیرنویس در <code dir="ltr">0x0e7c7f00</code>) و مکانیزم انتظار سبک روی قفل <code dir="ltr">UDP 47261</code> و <code dir="ltr">UDP 47262</code> همراه با نوشتن خالص <code dir="ltr">mdbg</code> برای جلوگیری از تداخل با <code dir="ltr">GTA-VI-RushTeam.elf</code> و <code dir="ltr">GTA-VI-PS5-Persian-Patch-v1.3.0.elf</code> اضافه شده است.</li>
+  <li dir="rtl">ایمن‌سازی باز شدن خودکار مرورگر (<code dir="ltr">web_auto_open</code>): تأخیر غیربلاک‌کننده‌ی ۴ ثانیه‌ای در بوت دیمن، لغو خودکار در صورت باز بودن بازی، فال‌بک نوتیف آدرس پنل در صورت خطا و نوار هشدار بستن مرورگر قبل از اجرای بازی در وب‌پنل اضافه شده است.</li>
+  <li dir="rtl">رفع تداخل اجرایی با فارسی‌سازهای تکی: عملیات <code dir="ltr">bind()</code> موقت روی پورت‌های قفل <code dir="ltr">UDP 47261</code> و <code dir="ltr">UDP 47262</code> حذف شده است تا <code dir="ltr">GTA-VI-PS5-Persian-Patch-v1.3.0.elf</code> و <code dir="ltr">GTA-VI-RushTeam.elf</code> هرگز دچار خطای <code dir="ltr">EADDRINUSE</code> نشوند (تأییدشده با <code dir="ltr">Unicorn 2.1.4</code>).</li>
+  <li dir="rtl">تفکیک شورتکات‌ها و حفظ تایمر سریع نوتیف: بازیابی کامل روی <code dir="ltr">R3 + Circle</code>، دوربین آزاد روی <code dir="ltr">R3 + D-pad Left</code>، اول‌شخص روی <code dir="ltr">R3 + D-pad Right</code> و فوکوس بازی روی <code dir="ltr">L3 + R3</code> قرار دارند و تایمر سریع نوتیف اعمال پچ (سبک <code dir="ltr">v1.5.8</code>) حفظ شده است.</li>
 </ul>
 
 <h3 dir="rtl">قابلیت‌های کلیدی</h3>
@@ -171,7 +171,7 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
 <h3 dir="rtl">نصب و اجرا</h3>
 
 <ol dir="rtl">
-  <li dir="rtl">فایل <code dir="ltr">GTAVI_CustomPatch_v1.6.0.elf</code> را از بخش <a href="https://github.com/Pouyapn/GTAVI_CustomPatch/releases/latest">انتشارها (<span dir="ltr">Releases</span>)</a> دانلود کنید.</li>
+  <li dir="rtl">فایل <code dir="ltr">GTAVI_CustomPatch_v1.6.3.elf</code> را از بخش <a href="https://github.com/Pouyapn/GTAVI_CustomPatch/releases/latest">انتشارها (<span dir="ltr">Releases</span>)</a> دانلود کنید.</li>
   <li dir="rtl">فایل را در مسیر <code dir="ltr">/data/ps5_autoloader/</code> کپی کنید یا با پیلودلودر دلخواه به کنسول بفرستید.</li>
   <li dir="rtl">پس از اجرا، نوتیفیکیشن آماده بودن روی <span dir="ltr">PS5</span> نمایش داده می‌شود و پنل وب روی آدرس <code dir="ltr">http://127.0.0.1:47972</code> باز خواهد شد.</li>
   <li dir="rtl">گزینه‌های دلخواه را انتخاب کنید، دکمه‌ی <strong>مربع (<code dir="ltr">□</code>)</strong> یا «ذخیره تنظیمات» را بزنید و وارد بازی شوید. تنظیمات در مسیر <code dir="ltr">/data/gtavi_custom/config.txt</code> ذخیره شده و در هر بار اجرای بازی خودکار اعمال می‌شوند.</li>
@@ -223,8 +223,8 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
   </thead>
   <tbody>
     <tr>
-      <td dir="ltr" align="left"><code>R3 + D-pad Left</code></td>
-      <td dir="rtl" align="right">بازیابی کامل جان، آرمور و خودرو</td>
+      <td dir="ltr" align="left"><code>R3 + Circle</code></td>
+      <td dir="rtl" align="right">بازیابی کامل جان، آرمور و خودرو (تقدم کلید <code dir="ltr">R3</code>)</td>
     </tr>
     <tr>
       <td dir="ltr" align="left"><code>R3 + D-pad Up</code></td>
@@ -235,8 +235,12 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
       <td dir="rtl" align="right">تغییر به نمای اول‌شخص</td>
     </tr>
     <tr>
-      <td dir="ltr" align="left"><code>L3 + R3</code></td>
+      <td dir="ltr" align="left"><code>R3 + D-pad Left</code></td>
       <td dir="rtl" align="right">دوربین آزاد (<span dir="ltr">Freecam</span>)</td>
+    </tr>
+    <tr>
+      <td dir="ltr" align="left"><code>L3 + R3</code></td>
+      <td dir="rtl" align="right">فوکوس بازی (<code dir="ltr">inf_focus</code>)</td>
     </tr>
     <tr>
       <td dir="ltr" align="left"><code>R1 + D-pad / □</code></td>
@@ -264,8 +268,8 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
 <h3 dir="rtl">نکات مهم و سازگاری</h3>
 
 <ul dir="rtl">
-  <li dir="rtl"><strong>فارسی‌سازهای تکی:</strong> در صورت استفاده از <code dir="ltr">GTA-VI-RushTeam.elf</code> یا <code dir="ltr">GTA-VI-PS5-Persian-Patch-v1.3.0.elf</code> می‌توانید آن‌ها را هم‌زمان با این نسخه‌ی استاندارد (<code dir="ltr">GTAVI_CustomPatch_v1.6.0.elf</code>) اجرا کنید.</li>
-  <li dir="rtl"><strong>هشدار مهم:</strong> فایل <code dir="ltr">RushTeam-patch luncher 5.elf</code> را به‌هیچ‌وجه هم‌زمان با <code dir="ltr">v1.6.0</code> اجرا نکنید؛ چون داخل آن کپی قدیمی <code dir="ltr">v1.2.1</code> قرار دارد و روی پورت <code dir="ltr">47972</code> و هوک‌های بازی تداخل ایجاد می‌کند.</li>
+  <li dir="rtl"><strong>فارسی‌سازهای تکی:</strong> در صورت استفاده از <code dir="ltr">GTA-VI-RushTeam.elf</code> یا <code dir="ltr">GTA-VI-PS5-Persian-Patch-v1.3.0.elf</code> می‌توانید آن‌ها را هم‌زمان با این نسخه‌ی استاندارد (<code dir="ltr">GTAVI_CustomPatch_v1.6.3.elf</code>) اجرا کنید.</li>
+  <li dir="rtl"><strong>هشدار مهم:</strong> فایل <code dir="ltr">RushTeam-patch launcher 5.elf</code> را به‌هیچ‌وجه هم‌زمان با <code dir="ltr">v1.6.3</code> اجرا نکنید؛ چون داخل آن کپی قدیمی <code dir="ltr">v1.2.1</code> قرار دارد و روی پورت <code dir="ltr">47972</code> و هوک‌های بازی تداخل ایجاد می‌کند.</li>
   <li dir="rtl"><strong>حالت‌های ۶۰ و ۴۰ فریم:</strong> برای عملکرد درست، خروجی <code dir="ltr">120 Hz</code> در تنظیمات کنسول و نمایشگر باید فعال باشد.</li>
   <li dir="rtl"><strong>فیکس‌های آب‌وهوا:</strong> فقط یکی از حالت‌های فیکس آب‌وهوا را هم‌زمان روشن کنید.</li>
   <li dir="rtl"><strong>ستاره‌های پلیس:</strong> گزینه‌ی <span dir="ltr">Never Wanted</span> با افزایش یا کاهش ستاره‌ی پلیس متضاد است و پنل این تداخل را خودکار مدیریت می‌کند.</li>
@@ -273,7 +277,7 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
   <li dir="rtl"><strong>رادیو اختصاصی:</strong> فایل‌های صوتی (<code dir="ltr">MP3 / FLAC / WAV / OGG</code>) را داخل <code dir="ltr">/data/vi-patch/radio/</code> یا پوشه‌ی <code dir="ltr">radio/</code> روی فلش <span dir="ltr">USB</span> بریزید.</li>
 </ul>
 
-<h3 dir="rtl">تایید صحت فایل انتشار (<span dir="ltr">v1.6.0</span>)</h3>
+<h3 dir="rtl">تایید صحت فایل انتشار (<span dir="ltr">v1.6.3</span>)</h3>
 
 <table dir="rtl">
   <thead>
@@ -285,9 +289,9 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
   </thead>
   <tbody>
     <tr>
-      <td dir="ltr" align="left"><code>GTAVI_CustomPatch_v1.6.0.elf</code></td>
+      <td dir="ltr" align="left"><code>GTAVI_CustomPatch_v1.6.3.elf</code></td>
       <td dir="ltr" align="left">1,787,272 B</td>
-      <td dir="ltr" align="left"><code>e80ef6069aacfc628acd425625d71f9e76e738b11346a3741316c4b926eb23b6</code></td>
+      <td dir="ltr" align="left"><code>c06bf7db86a13e5d9550a2b12a192bb4ec263a37eabccbaf69d72599eab431f3</code></td>
     </tr>
   </tbody>
 </table>

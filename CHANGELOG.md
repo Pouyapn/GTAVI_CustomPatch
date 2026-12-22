@@ -1,5 +1,39 @@
 # Changelog / تاریخچه تغییرات
 
+## v1.6.3 — Standard Release (`01.002.001` / `PPSA38500`)
+
+### English
+- **Safer Browser Auto-Open (`web_auto_open`):** Added a non-blocking `4`-second delay on daemon startup, auto-cancel when the game process is running, notification fallback on browser API error, and a close-browser warning banner in the Web UI.
+- **Standalone Persian Subtitle Compatibility:** Removed transient `bind()` on `UDP 47261` and `UDP 47262` so standalone subtitle payloads (`GTA-VI-PS5-Persian-Patch-v1.3.0.elf` and `GTA-VI-RushTeam.elf`) never hit `EADDRINUSE` or exit silently (verified via `Unicorn 2.1.4` with `0` byte collisions).
+- **Preserved Fixes:** Kept fast patch-applied notification timing (`v1.5.8` style), strict Modifier-First ordering, and separated shortcuts (`Full Restore`: `R3 + Circle`, `Freecam`: `R3 + D-pad Left`, `First Person`: `R3 + D-pad Right`, `Game Focus`: `L3 + R3`).
+- `Build ID`: `v1.6.3-std-plt6409-51864aa0-20261222163143`
+- `Size`: `1,787,272` bytes
+- `SHA-256`: `c06bf7db86a13e5d9550a2b12a192bb4ec263a37eabccbaf69d72599eab431f3`
+
+<div dir="rtl" align="right">
+
+<h3 dir="rtl">فارسی</h3>
+
+<ul dir="rtl">
+  <li dir="rtl">ایمن‌سازی باز شدن خودکار مرورگر (<code dir="ltr">web_auto_open</code>): تأخیر غیربلاک‌کننده‌ی ۴ ثانیه‌ای در بوت دیمن، لغو خودکار در صورت باز بودن بازی، فال‌بک نوتیف آدرس پنل در صورت خطا و نوار هشدار بستن مرورگر قبل از اجرای بازی اضافه شد.</li>
+  <li dir="rtl">رفع تداخل اجرایی با زیرنویس‌های فارسی تکی: عملیات <code dir="ltr">bind()</code> موقت روی پورت‌های قفل <code dir="ltr">UDP 47261</code> و <code dir="ltr">UDP 47262</code> حذف شد تا <code dir="ltr">GTA-VI-PS5-Persian-Patch-v1.3.0.elf</code> و <code dir="ltr">GTA-VI-RushTeam.elf</code> دچار خطای <code dir="ltr">EADDRINUSE</code> نشوند (تأییدشده با <code dir="ltr">Unicorn 2.1.4</code>).</li>
+  <li dir="rtl">حفظ تایمر سریع نوتیف اعمال پچ (سبک <code dir="ltr">v1.5.8</code>)، ترتیب <code dir="ltr">Modifier-First</code> و تفکیک شورتکات‌ها.</li>
+  <li dir="rtl">مقدار <code dir="ltr">SHA-256</code>: <code dir="ltr">c06bf7db86a13e5d9550a2b12a192bb4ec263a37eabccbaf69d72599eab431f3</code></li>
+</ul>
+
+</div>
+
+---
+
+## v1.6.2 — Standard Release (`01.002.001` / `PPSA38500`)
+
+### English
+- Separated `Full Restore` (`R3 + Circle`, Modifier-First) from `Freecam` (`R3 + D-pad Left`), keeping `Game Focus` (`L3 + R3`) and `First Person` (`R3 + D-pad Right`) untouched.
+- Fixed WebUI RTL/LTR isolation for DualSense button combos.
+- `SHA-256`: `466a3608c657d47c6991f4c771a38e8723d19ab535c8e4724cf11863e252e800`
+
+---
+
 ## v1.2.1 — Standard Release
 
 ### English
