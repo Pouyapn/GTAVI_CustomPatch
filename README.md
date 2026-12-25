@@ -7,7 +7,7 @@
 
 <p align="center">
   <code>PPSA01547 / PPSA38500</code> &nbsp;&middot;&nbsp;
-  <code>01.003.001 &amp; 01.002.001-01.002.002</code> &nbsp;&middot;&nbsp;
+  <code>01.003.001 &amp; 01.002.001</code> &nbsp;&middot;&nbsp;
   <code>PS5 FW 11.60</code> &nbsp;&middot;&nbsp;
   <code>Release v2.0.0</code>
 </p>
@@ -42,11 +42,11 @@ You can toggle options directly from the PS5 WebKit2 browser with your DualSense
 | :--- | :--- | :--- | :---: | :--- |
 | United States (New) | `PPSA01547` | `01.003.001` | Supported | Live-tested on PS5 |
 | New Zealand (New) | `PPSA38500` | `01.003.001` | Supported | Live-tested on PS5 |
-| New Zealand (Previous) | `PPSA38500` | `01.002.001` / `01.002.002` | Supported | Verified via Unicorn emulator (high probability of working) |
+| New Zealand (Previous) | `PPSA38500` | `01.002.001` | Supported | Verified via Unicorn emulator (high probability of working) |
 
 ### What's New in v2.0.0 (Multi-Version)
 
-- **Multi-Version Hybrid Engine:** Single payload supporting `PPSA01547` (`01.003.001`), `PPSA38500` (`01.003.001`), and `PPSA38500` (`01.002.001` / `01.002.002`) with dynamic signature scanning.
+- **Multi-Version Hybrid Engine:** Single payload supporting `PPSA01547` (`01.003.001`), `PPSA38500` (`01.003.001`), and `PPSA38500` (`01.002.001`) with dynamic signature scanning.
 - **Moon Gravity Mode:** Tuned low-gravity physics (`0.42g` with a smooth `-8.0 m/s` descent cap) for natural jumps and landings.
 - **Special Bullets &amp; Weapon Controls:** Added Railgun, Explosive, and Fire bullet modes, individual weapon selection, and a Carry All Weapons option.
 - **Vehicle Commands &amp; QuickHUD Spawner:** Expanded in-game vehicle utilities alongside the 327-vehicle spawner (`R1 + D-pad / □`).
@@ -174,7 +174,7 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
     <tr>
       <td dir="rtl" align="right">نیوزیلند (قبلی)</td>
       <td dir="ltr" align="left"><code>PPSA38500</code></td>
-      <td dir="ltr" align="left"><code>01.002.001 / 01.002.002</code></td>
+      <td dir="ltr" align="left"><code>01.002.001</code></td>
       <td dir="rtl" align="right">پشتیبانی کامل</td>
       <td dir="rtl" align="right">با شبیه‌ساز <span dir="ltr">Unicorn</span> تایید شده و با احتمال بالا کار می‌کند</td>
     </tr>
@@ -184,7 +184,7 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
 <h3 dir="rtl">تغییرات و امکانات جدید نسخه‌ی <code dir="ltr">v2.0.0</code></h3>
 
 <ul dir="rtl">
-  <li dir="rtl"><strong>موتور چندنسخه‌ای:</strong> یک فایل واحد با پشتیبانی هم‌زمان از نسخه‌های <code dir="ltr">PPSA01547 (01.003.001)</code>، <code dir="ltr">PPSA38500 (01.003.001)</code> و <code dir="ltr">PPSA38500 (01.002.001 / 01.002.002)</code> همراه با اسکن پویا.</li>
+  <li dir="rtl"><strong>موتور چندنسخه‌ای:</strong> یک فایل واحد با پشتیبانی هم‌زمان از نسخه‌های <code dir="ltr">PPSA01547 (01.003.001)</code>، <code dir="ltr">PPSA38500 (01.003.001)</code> و <code dir="ltr">PPSA38500 (01.002.001)</code> همراه با اسکن پویا.</li>
   <li dir="rtl"><strong>حالت جاذبه‌ی ماه:</strong> فیزیک سبک با شتاب <code dir="ltr">0.42g</code> و سقف سرعت فرود <code dir="ltr">-8.0 m/s</code> برای پرش و فرود نرم و طبیعی.</li>
   <li dir="rtl"><strong>گلوله‌های ویژه و مدیریت سلاح:</strong> افزوده شدن حالت‌های <span dir="ltr">Railgun</span>، انفجاری و آتشین، انتخاب تکی سلاح و گزینه‌ی حمل همه‌ی سلاح‌ها.</li>
   <li dir="rtl"><strong>دستورات خودرو و اسپانر سریع:</strong> ابزارهای کامل خودرو در کنار اسپانر ۳۲۷ وسیله نقلیه با کلید <code dir="ltr">R1 + D-pad / □</code>.</li>
