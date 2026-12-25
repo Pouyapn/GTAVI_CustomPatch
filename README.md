@@ -52,7 +52,7 @@ Everything is controlled directly from the PS5 WebKit2 browser with your DualSen
 - **Special Bullets &amp; Weapons:** Live bullet modes (`Off`, `Rocket`, `Railgun`, `Railgun XL`), `111`-weapon selector, Carry All Weapons, and Shoot Anywhere (incl. safehouses).
 - **Live World, Teleport &amp; Interiors:** Teleport to waypoint, forward/up, XYZ coordinates, or 10 preset spots; Object Spawner &amp; Manager; Timecycle atmosphere presets; Allow Weapons Indoors; Scan &amp; Unlock Nearby Doors.
 - **Vehicle Tuning &amp; Protections:** 8-axis live handling editor (engine power, brake force, handbrake, grip, slide grip, mass, ride height, steering lock) alongside bulletproof tyres, unbreakable wheels/lights, no part break, keep engine on, and vehicle no-gravity.
-- **Sealed Runtime Protection:** Runtime patch data, scan signatures, and UI assets are sealed with `ChaCha20` and verified with `Ed25519` (`CPS5SEAL` / `CPM7` / `CPNB v3`).
+- **Integrity &amp; Content Protection:** Built-in sealing, signature checks, and tamper guards protect the payload against unauthorized modifications.
 
 ### Full Feature List (v2.0.0)
 
@@ -68,6 +68,13 @@ Everything is controlled directly from the PS5 WebKit2 browser with your DualSen
 - **Wanted &amp; Police Controls:** Never Wanted, live `+1 / -1` Star hotkeys, Clear Wanted Instantly, Freeze Wanted Level, Max 5-Star Wanted Level, No Random Cops, Mute Sirens, and Police Range/Mode controls.
 - **Money, Stats &amp; Character:** Unlimited Cash (`$20,000`), No Money Decrease, live Money Add (`+$5k`, `+$100k`, `+$1M`), Max Relationship, Professional Criminal Profile, Max Strength / Cardio / Focus, Clothing toggle, Mandy replaces Lucia, and Vicky replaces Lucia.
 - **Custom In-Game Radio:** Play `MP3`, `FLAC`, `WAV`, or `OGG` tracks from `/data/vi-patch/radio/` or `usbX/radio/` on the Custom station (volume `0–10` and car-only mode).
+
+### Stability, Guards &amp; Protection
+
+- **Anti-Crash Shield:** Built-in runtime safety guards help keep gameplay stable when spawning vehicles, using weapons, or toggling features live.
+- **Safety Checks &amp; Compatibility Guards:** Automatic pre-flight checks verify the active game version and prevent duplicate launches or conflicting options from running together.
+- **Integrity &amp; Anti-Tamper Protection:** Multi-layer sealing and integrity verification protect the payload against unauthorized edits or corrupted files.
+- **Safe Recovery &amp; Failsafe Behavior:** Options are applied only when all safety checks pass, keeping the game untouched if an unsupported build is detected.
 
 ### Installation &amp; Usage
 
@@ -194,7 +201,7 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
   <li dir="rtl"><strong>گلوله‌های ویژه و مدیریت سلاح:</strong> حالت‌های <span dir="ltr">Off</span>، <span dir="ltr">Rocket</span>، <span dir="ltr">Railgun</span> و <span dir="ltr">Railgun XL</span>، انتخاب تکی از بین ۱۱۱ سلاح، حمل همه‌ی سلاح‌ها و تیراندازی در همه‌جا.</li>
   <li dir="rtl"><strong>دنیا، تلپورت و فضاهای داخلی:</strong> تلپورت به مارکر نقشه، جلو، بالا، مختصات دلخواه یا ۱۰ مکان آماده؛ اسپانر و مدیریت آبجکت؛ افکت‌های اتمسفر (<span dir="ltr">Timecycle</span>)؛ مجاز کردن سلاح داخل ساختمان‌ها و باز کردن درهای نزدیک.</li>
   <li dir="rtl"><strong>تنظیمات هندلینگ و محافظت خودرو:</strong> ویرایشگر زنده‌ی ۸ پارامتر هندلینگ (قدرت موتور، ترمز، ترمز دستی، چسبندگی، دریفت، جرم، ارتفاع تعلیق و زاویه فرمان) در کنار تایر ضدگلوله، رینگ و چراغ نشکن، جلوگیری از شکست قطعات و بدون جاذبه‌ی خودرو.</li>
-  <li dir="rtl"><strong>رمزنگاری و پلمب اجرایی:</strong> داده‌های پچ، امضاهای اسکن و بخش وب با <span dir="ltr">ChaCha20</span> رمزنگاری و با <span dir="ltr">Ed25519</span> امضا و پلمب شده‌اند (<code dir="ltr">CPS5SEAL / CPM7 / CPNB v3</code>).</li>
+  <li dir="rtl"><strong>محافظت از اصالت و محتوا:</strong> لایه‌های رمزنگاری، بررسی امضا و گاردهای ضددستکاری از سلامت فایل در برابر تغییرات غیرمجاز محافظت می‌کنند.</li>
 </ul>
 
 <h3 dir="rtl">فهرست کامل قابلیت‌های نسخه‌ی <code dir="ltr">v2.0.0</code></h3>
@@ -212,6 +219,15 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
   <li dir="rtl"><strong>کنترل پلیس و ستاره‌ها:</strong> حالت بدون پلیس (<span dir="ltr">Never Wanted</span>)، تغییر زنده‌ی ستاره‌ها (<code dir="ltr">+1 / -1</code>)، پاک‌سازی فوری، قفل سطح تعقیب، حداکثر ۵ ستاره، حذف گشت تصادفی پلیس، بی‌صدا کردن آژیر و تنظیم محدوده پلیس.</li>
   <li dir="rtl"><strong>پول، آمار و کاراکتر:</strong> پول نامحدود (<code dir="ltr">$20,000</code>)، جلوگیری از کاهش پول، واریز زنده (<code dir="ltr">+$5k / +$100k / +$1M</code>)، حداکثر رابطه، پروفایل جنایی حرفه‌ای، حداکثر قدرت و استقامت، تغییر لباس و جایگزینی <span dir="ltr">Mandy</span> یا <span dir="ltr">Vicky</span> به‌جای <span dir="ltr">Lucia</span>.</li>
   <li dir="rtl"><strong>رادیو اختصاصی داخل بازی:</strong> پخش فایل‌های <code dir="ltr">MP3</code>، <code dir="ltr">FLAC</code>، <code dir="ltr">WAV</code> و <code dir="ltr">OGG</code> از مسیر <code dir="ltr">/data/vi-patch/radio/</code> یا پوشه‌ی <code dir="ltr">radio/</code> روی فلش <span dir="ltr">USB</span> روی ایستگاه <span dir="ltr">Custom</span>.</li>
+</ul>
+
+<h3 dir="rtl">پایداری، محافظ‌ها و سپر ضدکرش</h3>
+
+<ul dir="rtl">
+  <li dir="rtl"><strong>سپر ضدکرش:</strong> گاردهای ایمنی داخلی هنگام استفاده از ابزارهای زنده، اسپان خودرو، سلاح‌ها و تغییر گزینه‌ها به حفظ پایداری بازی کمک می‌کنند.</li>
+  <li dir="rtl"><strong>گاردهای بررسی و جلوگیری از تداخل:</strong> بررسی خودکار پیش از اعمال، نسخه‌ی بازی را تشخیص می‌دهد و جلوی اجرای تکراری پیلود یا تداخل گزینه‌های ناسازگار را می‌گیرد.</li>
+  <li dir="rtl"><strong>محافظت ضددستکاری و اصالت فایل:</strong> پلمب و بررسی یکپارچگی داخلی از فایل در برابر تغییر غیرمجاز یا خرابی محافظت می‌کند.</li>
+  <li dir="rtl"><strong>اعمال ایمن و محافظ‌محور:</strong> گزینه‌ها فقط پس از تایید سلامت محیط فعال می‌شوند و در نسخه‌های پشتیبانی‌نشده هیچ تغییری روی بازی ایجاد نمی‌کنند.</li>
 </ul>
 
 <h3 dir="rtl">نصب و اجرا</h3>
