@@ -32,9 +32,9 @@
 
 ### Overview
 
-**GTA VI CustomPatch** is a fork of [ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch) that packages PS5 patches for **Grand Theft Auto VI** into a single standalone **Multi-Version** `.elf` payload with a built-in offline Web Control Panel.
+**GTA VI CustomPatch v2.0.0** is a fork of [ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch) that packages **80+ offline Web UI options** and live in-game controls for **Grand Theft Auto VI** into a single standalone **Multi-Version** `.elf` payload.
 
-You can toggle options directly from the PS5 WebKit2 browser with your DualSense controller (or from your phone/PC on the same local network). Settings are saved on the console and reloaded automatically whenever the game starts.
+Everything is controlled directly from the PS5 WebKit2 browser with your DualSense controller (or from any phone/PC on your local network at `http://<PS5-IP>:47972`). Settings are persisted at `/data/gtavi_custom/config.txt` and reloaded automatically whenever the game starts.
 
 ### Compatibility &amp; Testing Status
 
@@ -46,23 +46,27 @@ You can toggle options directly from the PS5 WebKit2 browser with your DualSense
 
 ### What's New in v2.0.0 (Multi-Version)
 
-- **Multi-Version Hybrid Engine:** Single payload supporting `PPSA01547` (`01.003.001`), `PPSA38500` (`01.003.001`), and `PPSA38500` (`01.002.001`) with dynamic signature scanning.
+- **Multi-Version Hybrid Engine:** Single payload supporting `01.003.001 & 01.002.001` (`PPSA01547` &amp; `PPSA38500`) with dynamic signature scanning.
+- **Framerate Modes:** `120 FPS`, `60 FPS`, `40 FPS`, and **`Unlock FPS`** (uncapped framerate).
 - **Moon Gravity Mode:** Tuned low-gravity physics (`0.42g` with a smooth `-8.0 m/s` descent cap) for natural jumps and landings.
-- **Special Bullets &amp; Weapon Controls:** Added Railgun, Explosive, and Fire bullet modes, individual weapon selection, and a Carry All Weapons option.
-- **Vehicle Commands &amp; QuickHUD Spawner:** Expanded in-game vehicle utilities alongside the 327-vehicle spawner (`R1 + D-pad / □`).
-- **Streamlined Control Panel:** Focused Web UI layout with dual-language support and fast DualSense navigation.
+- **Special Bullets &amp; Weapons:** Live bullet modes (`Off`, `Rocket`, `Railgun`, `Railgun XL`), `111`-weapon selector, Carry All Weapons, and Shoot Anywhere (incl. safehouses).
+- **Live World, Teleport &amp; Interiors:** Teleport to waypoint, forward/up, XYZ coordinates, or 10 preset spots; Object Spawner &amp; Manager; Timecycle atmosphere presets; Allow Weapons Indoors; Scan &amp; Unlock Nearby Doors.
+- **Vehicle Tuning &amp; Protections:** 8-axis live handling editor (engine power, brake force, handbrake, grip, slide grip, mass, ride height, steering lock) alongside bulletproof tyres, unbreakable wheels/lights, no part break, keep engine on, and vehicle no-gravity.
 - **Sealed Runtime Protection:** Runtime patch data, scan signatures, and UI assets are sealed with `ChaCha20` and verified with `Ed25519` (`CPS5SEAL` / `CPM7` / `CPNB v3`).
 
-### Included Features
+### Full Feature List (v2.0.0)
 
-- **Offline Web Control Panel (`http://127.0.0.1:47972`):** Opens automatically on the PS5 browser (can be toggled off) and works from any phone or PC on your LAN via `http://<PS5-IP>:47972`.
-- **Essential Fixes:** Full Weather Fix (181-day cycle), Classic Weather Fix, XML Story Weather Fix, Sky &amp; Edge Lighting Fix, and Close Game Fix (`CE-108255-1`).
-- **Frame Rate, Resolution &amp; PS5 Pro:** `60 FPS`, `40 FPS`, `1080p` and `720p` render targets, PS5 Pro `PSSR` and `TAA` presets.
-- **Visuals, Aspect Ratio &amp; Color Filters:** Motion Blur, Depth of Field, Vignette, Dark Edges, Bloom, Lens Flare, `21:9` / `32:9` Ultrawide, custom `FOV %`, and 11 live Color Filters (`0–10` strength).
-- **Camera, Physics &amp; Controls:** First-Person view, Freecam, Moon Gravity, Disable Camera Shake, and Gyro Aim.
-- **Gameplay, Weapons &amp; Wanted Controls:** Special Bullets (Railgun / Explosive / Fire), Individual Weapon Selector, Carry All Weapons, Dismemberment, Gore, Unlock Hidden Settings, Skip Intro Logo, Uncensored patch, Unlimited Cash (`$20,000`), No Money Decrease, Max Relationship, Max Stats, Never Wanted, and `+1 / -1` Wanted Star hotkeys.
-- **327-Vehicle Spawner &amp; Utilities:** Spawn vehicles directly in front of the player via Web UI or QuickHUD (`R1 + D-pad / □`), Full Restore hotkey, and Reveal Map hotkey.
-- **Character &amp; Appearance:** Clothing toggle, Mandy replaces Lucia, Vicky replaces Lucia.
+- **Offline Web Control Panel (`http://127.0.0.1:47972`):** Auto-opens on PS5 (toggleable) and accessible from LAN devices via `http://<PS5-IP>:47972`. DualSense D-pad navigation with English/Persian toggle.
+- **Essential Fixes &amp; Smart Weather Director:** Full Weather Fix (181-day cycle), Classic Weather Fix, XML Story Weather Fix, Sky &amp; Side Brightness Fix, Close Game Fix (`CE-108255-1`), Seeded Markov Weather Director with Live Forecast Queue, Weather Lock, Auto Change Interval, **Real Snow Ground &amp; Snowfall** (`Light / Medium / Blizzard`), and 14 instant live weather presets (`Sunny`, `Clear`, `Clouds`, `Overcast`, `Dark Overcast`, `Misty`, `Fog`, `Drizzle`, `Shower`, `Rain`, `Thunder`, `Thunderstorm`, `Hurricane`, `Sandstorm`).
+- **Framerate, Resolution &amp; PS5 Pro:** **`120 FPS`**, **`60 FPS`**, **`40 FPS`**, **`Unlock FPS`**, `1080p` and `720p` render targets, PS5 Pro `PSSR` and `TAA` profiles.
+- **Graphics, Aspect Ratio &amp; Color Filters:** Toggle Motion Blur, Depth of Field, Vignette, High-Speed Vignette, Dark Edges, Bloom, and Lens Flare; `21:9` and `32:9` Ultrawide; custom `FOV %`; 11 live Color Filters (`0–10` strength).
+- **Camera, Physics &amp; Action:** First-Person view, Freecam, Disable Camera Shake, Gyro Aim (DualSense motion), Explosion Dismemberment (with `%` chance), Gore on bodies, Unlock Hidden Menu Settings, Skip Intro Logo, and Remove Regional Censorship.
+- **Survival, Combat &amp; Focus Cheats:** Infinite Health, Infinite Stamina, Infinite Ammo, Infinite Focus, Normal Player Speed in Focus (on foot), Infinite Underwater Oxygen, Infinite Scuba Tank (`Scuba O2`), No Money Confiscation, Auto Armor, No Ragdoll, Stay on Bike, Invisible, Moon/Low Gravity, and Freeze Position.
+- **Weapons &amp; Combat:** Special Bullets (`Rocket`, `Railgun`, `Railgun XL`), `111`-weapon individual selector, Carry All Weapons, and Shoot Anywhere (incl. safehouses).
+- **Vehicle Spawner, Utilities &amp; Handling:** 327-vehicle spawner (`WebUI` + `R1 + D-pad / □` QuickHUD), Auto-Repair, No Engine Damage, No Visual Damage, Infinite Fuel, Infinite Nitrous, Drive Underwater, Remove Police Vehicle Tracker, Bulletproof Tyres, Unbreakable Wheels, Unbreakable Lights, No Part Break, Keep Engine On, Vehicle No Gravity, and 8-axis live Handling Editor.
+- **World, Teleport, Time &amp; Interiors:** Waypoint / Forward / Up / XYZ / 10-location Teleport, Object Spawner &amp; Manager, Freeze Game Clock, Time Lock (`Morning / Noon / Dusk / Night`), live Clock &amp; Time Scale controls, Timecycle atmosphere modifier with strength slider, Allow Weapons Indoors, and Scan &amp; Unlock Nearby Doors.
+- **Wanted &amp; Police Controls:** Never Wanted, live `+1 / -1` Star hotkeys, Clear Wanted Instantly, Freeze Wanted Level, Max 5-Star Wanted Level, No Random Cops, Mute Sirens, and Police Range/Mode controls.
+- **Money, Stats &amp; Character:** Unlimited Cash (`$20,000`), No Money Decrease, live Money Add (`+$5k`, `+$100k`, `+$1M`), Max Relationship, Professional Criminal Profile, Max Strength / Cardio / Focus, Clothing toggle, Mandy replaces Lucia, and Vicky replaces Lucia.
 - **Custom In-Game Radio:** Play `MP3`, `FLAC`, `WAV`, or `OGG` tracks from `/data/vi-patch/radio/` or `usbX/radio/` on the Custom station (volume `0–10` and car-only mode).
 
 ### Installation &amp; Usage
@@ -103,7 +107,7 @@ You can toggle options directly from the PS5 WebKit2 browser with your DualSense
 
 - **Standalone Persian Subtitles:** Compatible with standalone subtitle payloads such as `GTA-VI-PS5-Persian-Patch-v1.3.0.elf` and `GTA-VI-RushTeam.elf`.
 - **Avoid `RushTeam-patch launcher 5.elf`:** It embeds an older payload copy that conflicts on port `47972`.
-- **60 FPS / 40 FPS:** Requires 120 Hz output enabled on your PS5/display.
+- **120 FPS / 60 FPS / 40 FPS / Unlock FPS:** For `120 FPS` and `40 FPS`, enable `120 Hz` output on your PS5 and display.
 - **Weather Fixes:** Enable only one weather fix mode at a time (`Full`, `Classic`, or `XML Story`).
 - **Custom Radio:** Place audio files (`MP3 / FLAC / WAV / OGG`) in `/data/vi-patch/radio/` or inside `radio/` on a USB drive.
 
@@ -140,9 +144,9 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
 
 <h3 dir="rtl">معرفی</h3>
 
-<p dir="rtl">پروژه‌ی <span dir="ltr"><strong>GTA VI CustomPatch</strong></span> فورک شخصی‌سازی‌شده‌ی <a href="https://github.com/ZiZc3/VI-Patch"><span dir="ltr">ZiZc3/VI-Patch</span></a> برای بازی <span dir="ltr"><strong>Grand Theft Auto VI</strong></span> روی کنسول <span dir="ltr">PS5</span> است که پچ‌ها را در یک فایل <code dir="ltr">.elf</code> مستقل و <strong>چندنسخه‌ای</strong> همراه با <strong>پنل کنترل وب آفلاین</strong> ارائه می‌دهد.</p>
+<p dir="rtl">پروژه‌ی <span dir="ltr"><strong>GTA VI CustomPatch v2.0.0</strong></span> فورک شخصی‌سازی‌شده‌ی <a href="https://github.com/ZiZc3/VI-Patch"><span dir="ltr">ZiZc3/VI-Patch</span></a> برای بازی <span dir="ltr"><strong>Grand Theft Auto VI</strong></span> روی کنسول <span dir="ltr">PS5</span> است که بیش از <strong>۸۰ گزینه‌ی کنترل وب آفلاین</strong> و ابزارهای زنده داخل بازی را در یک فایل <code dir="ltr">.elf</code> مستقل و <strong>چندنسخه‌ای</strong> ارائه می‌دهد.</p>
 
-<p dir="rtl">به‌جای ویرایش دستی فایل‌ها از طریق <span dir="ltr">FTP</span>، می‌توانید گزینه‌ها را مستقیماً در مرورگر <span dir="ltr">PS5</span> با دسته‌ی <span dir="ltr">DualSense</span> (یا از گوشی و کامپیوتر در همان شبکه محلی) مدیریت کنید. تنظیمات روی کنسول ذخیره می‌شوند و در هر بار اجرای بازی خودکار اعمال خواهند شد.</p>
+<p dir="rtl">همه‌ی تنظیمات مستقیماً در مرورگر <span dir="ltr">PS5</span> با دسته‌ی <span dir="ltr">DualSense</span> (یا از گوشی و کامپیوتر در همان شبکه محلی با آدرس <code dir="ltr">http://&lt;PS5-IP&gt;:47972</code>) مدیریت می‌شوند، در مسیر <code dir="ltr">/data/gtavi_custom/config.txt</code> ذخیره شده و در هر بار اجرای بازی خودکار اعمال خواهند شد.</p>
 
 <h3 dir="rtl">سازگاری و وضعیت تست</h3>
 
@@ -184,25 +188,29 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
 <h3 dir="rtl">تغییرات و امکانات جدید نسخه‌ی <code dir="ltr">v2.0.0</code></h3>
 
 <ul dir="rtl">
-  <li dir="rtl"><strong>موتور چندنسخه‌ای:</strong> یک فایل واحد با پشتیبانی هم‌زمان از نسخه‌های <code dir="ltr">PPSA01547 (01.003.001)</code>، <code dir="ltr">PPSA38500 (01.003.001)</code> و <code dir="ltr">PPSA38500 (01.002.001)</code> همراه با اسکن پویا.</li>
+  <li dir="rtl"><strong>موتور چندنسخه‌ای:</strong> یک فایل واحد با پشتیبانی هم‌زمان از نسخه‌های <code dir="ltr">01.003.001 &amp; 01.002.001</code> (<code dir="ltr">PPSA01547</code> و <code dir="ltr">PPSA38500</code>) همراه با اسکن پویا.</li>
+  <li dir="rtl"><strong>حالت‌های کامل فریم‌ریت:</strong> شامل <code dir="ltr">120 FPS</code>، <code dir="ltr">60 FPS</code>، <code dir="ltr">40 FPS</code> و <strong>باز کردن کامل سقف فریم (<code dir="ltr">Unlock FPS</code>)</strong>.</li>
   <li dir="rtl"><strong>حالت جاذبه‌ی ماه:</strong> فیزیک سبک با شتاب <code dir="ltr">0.42g</code> و سقف سرعت فرود <code dir="ltr">-8.0 m/s</code> برای پرش و فرود نرم و طبیعی.</li>
-  <li dir="rtl"><strong>گلوله‌های ویژه و مدیریت سلاح:</strong> افزوده شدن حالت‌های <span dir="ltr">Railgun</span>، انفجاری و آتشین، انتخاب تکی سلاح و گزینه‌ی حمل همه‌ی سلاح‌ها.</li>
-  <li dir="rtl"><strong>دستورات خودرو و اسپانر سریع:</strong> ابزارهای کامل خودرو در کنار اسپانر ۳۲۷ وسیله نقلیه با کلید <code dir="ltr">R1 + D-pad / □</code>.</li>
-  <li dir="rtl"><strong>پنل وب ساده‌تر و سریع‌تر:</strong> رابط کاربری تمیز و منظم با ناوبری کامل <span dir="ltr">DualSense</span>.</li>
+  <li dir="rtl"><strong>گلوله‌های ویژه و مدیریت سلاح:</strong> حالت‌های <span dir="ltr">Off</span>، <span dir="ltr">Rocket</span>، <span dir="ltr">Railgun</span> و <span dir="ltr">Railgun XL</span>، انتخاب تکی از بین ۱۱۱ سلاح، حمل همه‌ی سلاح‌ها و تیراندازی در همه‌جا.</li>
+  <li dir="rtl"><strong>دنیا، تلپورت و فضاهای داخلی:</strong> تلپورت به مارکر نقشه، جلو، بالا، مختصات دلخواه یا ۱۰ مکان آماده؛ اسپانر و مدیریت آبجکت؛ افکت‌های اتمسفر (<span dir="ltr">Timecycle</span>)؛ مجاز کردن سلاح داخل ساختمان‌ها و باز کردن درهای نزدیک.</li>
+  <li dir="rtl"><strong>تنظیمات هندلینگ و محافظت خودرو:</strong> ویرایشگر زنده‌ی ۸ پارامتر هندلینگ (قدرت موتور، ترمز، ترمز دستی، چسبندگی، دریفت، جرم، ارتفاع تعلیق و زاویه فرمان) در کنار تایر ضدگلوله، رینگ و چراغ نشکن، جلوگیری از شکست قطعات و بدون جاذبه‌ی خودرو.</li>
   <li dir="rtl"><strong>رمزنگاری و پلمب اجرایی:</strong> داده‌های پچ، امضاهای اسکن و بخش وب با <span dir="ltr">ChaCha20</span> رمزنگاری و با <span dir="ltr">Ed25519</span> امضا و پلمب شده‌اند (<code dir="ltr">CPS5SEAL / CPM7 / CPNB v3</code>).</li>
 </ul>
 
-<h3 dir="rtl">قابلیت‌های کلیدی</h3>
+<h3 dir="rtl">فهرست کامل قابلیت‌های نسخه‌ی <code dir="ltr">v2.0.0</code></h3>
 
 <ul dir="rtl">
-  <li dir="rtl"><strong>پنل وب آفلاین:</strong> پس از اجرا روی آدرس <code dir="ltr">http://127.0.0.1:47972</code> باز می‌شود و از گوشی یا کامپیوتر در شبکه محلی با آدرس <code dir="ltr">http://&lt;PS5-IP&gt;:47972</code> هم در دسترس است.</li>
-  <li dir="rtl"><strong>فیکس‌های ضروری:</strong> فیکس کامل آب‌وهوا (چرخه‌ی ۱۸۱ روزه)، فیکس کلاسیک آب‌وهوا، فیکس آب‌وهوا با حالت <span dir="ltr">XML Story</span>، فیکس آسمان و روشنایی کناری، و فیکس بستن بازی برای خطای <code dir="ltr">CE-108255-1</code>.</li>
-  <li dir="rtl"><strong>فریم‌ریت، وضوح و <span dir="ltr">PS5 Pro</span>:</strong> حالت‌های <code dir="ltr">60 FPS</code> و <code dir="ltr">40 FPS</code>، وضوح رندر <code dir="ltr">1080p</code> و <code dir="ltr">720p</code> و پروفایل‌های <code dir="ltr">PS5 Pro (PSSR / TAA)</code>.</li>
-  <li dir="rtl"><strong>گرافیک، نسبت تصویر و فیلتر رنگ:</strong> حذف تاری حرکت، تاری پس‌زمینه، وینیت، لبه‌های تیره، درخشش (<span dir="ltr">Bloom</span>) و بازتاب لنز؛ نسبت‌های عریض <code dir="ltr">21:9</code> و <code dir="ltr">32:9</code>؛ تنظیم زاویه دید (<code dir="ltr">FOV %</code>)؛ ۱۱ فیلتر رنگ زنده با شدت ۰ تا ۱۰.</li>
-  <li dir="rtl"><strong>دوربین، فیزیک و کنترل‌ها:</strong> نمای اول‌شخص، دوربین آزاد (<span dir="ltr">Freecam</span>)، جاذبه‌ی ماه، حذف لرزش دوربین و نشانه‌گیری با ژیروسکوپ (<span dir="ltr">Gyro Aim</span>).</li>
-  <li dir="rtl"><strong>گیم‌پلی، سلاح‌ها و کنترل پلیس:</strong> گلوله‌های ویژه، انتخاب تکی سلاح، حمل همه‌ی سلاح‌ها، قطع عضو در انفجار، باز کردن تنظیمات مخفی منو، رد کردن لوگوی شروع، حذف سانسور، پول نامحدود (<code dir="ltr">$20,000</code>)، جلوگیری از کاهش پول، حداکثر رابطه و ویژگی‌ها، حالت بدون پلیس (<span dir="ltr">Never Wanted</span>) و تغییر زنده‌ی ستاره‌ها (<code dir="ltr">+1 / -1</code>).</li>
-  <li dir="rtl"><strong>اسپانر ۳۲۷ وسیله نقلیه و ابزار سریع:</strong> اسپان خودرو از پنل وب یا داخل بازی با <code dir="ltr">R1 + D-pad / □</code>، بازیابی کامل و حذف مه نقشه.</li>
-  <li dir="rtl"><strong>کاراکتر و ظاهر:</strong> تغییر وضعیت لباس و جایگزینی <span dir="ltr">Mandy</span> یا <span dir="ltr">Vicky</span> به‌جای <span dir="ltr">Lucia</span>.</li>
+  <li dir="rtl"><strong>پنل وب آفلاین:</strong> پس از اجرا روی آدرس <code dir="ltr">http://127.0.0.1:47972</code> باز می‌شود و از گوشی یا کامپیوتر در شبکه محلی با آدرس <code dir="ltr">http://&lt;PS5-IP&gt;:47972</code> هم در دسترس است (با تغییر زبان فارسی و انگلیسی).</li>
+  <li dir="rtl"><strong>فیکس‌های ضروری و مدیر هوشمند آب‌وهوا:</strong> فیکس کامل آب‌وهوا (چرخه‌ی ۱۸۱ روزه)، فیکس کلاسیک، فیکس <span dir="ltr">XML Story</span>، فیکس آسمان و روشنایی کناری، فیکس بستن بازی (<code dir="ltr">CE-108255-1</code>)، مدیر مارکوف با صف پیش‌بینی زنده، قفل آب‌وهوا، تغییر دوره‌ای، <strong>برف واقعی روی زمین و بارش برف</strong> (ملایم، متوسط، کولاک) و انتخاب لحظه‌ای ۱۴ حالت آب‌وهوا.</li>
+  <li dir="rtl"><strong>فریم‌ریت، وضوح و <span dir="ltr">PS5 Pro</span>:</strong> حالت‌های <strong><code dir="ltr">120 FPS</code></strong>، <strong><code dir="ltr">60 FPS</code></strong>، <strong><code dir="ltr">40 FPS</code></strong> و <strong><code dir="ltr">Unlock FPS</code></strong>، وضوح رندر <code dir="ltr">1080p</code> و <code dir="ltr">720p</code> و پروفایل‌های <code dir="ltr">PS5 Pro (PSSR / TAA)</code>.</li>
+  <li dir="rtl"><strong>گرافیک، نسبت تصویر و فیلتر رنگ:</strong> حذف تاری حرکت، تاری پس‌زمینه، وینیت، وینیت سرعت بالا، لبه‌های تیره، درخشش (<span dir="ltr">Bloom</span>) و بازتاب لنز؛ نسبت‌های عریض <code dir="ltr">21:9</code> و <code dir="ltr">32:9</code>؛ تنظیم زاویه دید (<code dir="ltr">FOV %</code>)؛ ۱۱ فیلتر رنگ زنده با شدت ۰ تا ۱۰.</li>
+  <li dir="rtl"><strong>دوربین، فیزیک و اکشن:</strong> نمای اول‌شخص، دوربین آزاد (<span dir="ltr">Freecam</span>)، حذف لرزش دوربین، نشانه‌گیری ژیروسکوپ (<span dir="ltr">Gyro Aim</span>)، قطع عضو در انفجار (با درصد احتمال)، خون روی اجساد، باز کردن تنظیمات مخفی منو، رد کردن لوگوی شروع و حذف سانسور منطقه‌ای.</li>
+  <li dir="rtl"><strong>چیت‌های بقا، اکشن و تمرکز:</strong> جان نامحدود، استقامت نامحدود، تیر نامحدود، تمرکز نامحدود، سرعت عادی بازیکن در حالت <span dir="ltr">Focus</span>، اکسیژن نامحدود زیر آب، کپسول غواصی نامحدود، جلوگیری از مصادره پول، زره خودکار، زمین نخوردن، نیفتادن از موتور، نامرئی شدن، جاذبه‌ی ماه و قفل مکان.</li>
+  <li dir="rtl"><strong>سلاح و تیراندازی:</strong> گلوله‌های ویژه (<span dir="ltr">Rocket</span>، <span dir="ltr">Railgun</span> و <span dir="ltr">Railgun XL</span>)، انتخاب تکی از ۱۱۱ سلاح، حمل همه‌ی سلاح‌ها و تیراندازی در همه‌جا (حتی مخفیگاه‌ها).</li>
+  <li dir="rtl"><strong>اسپانر ۳۲۷ وسیله نقلیه و هندلینگ:</strong> اسپان خودرو از پنل وب یا داخل بازی با <code dir="ltr">R1 + D-pad / □</code>، تعمیر خودکار، حذف آسیب موتور و ظاهر، سوخت و نیترو نامحدود، رانندگی زیر آب، حذف ردیاب پلیس، تایر ضدگلوله، رینگ و چراغ نشکن، جلوگیری از شکست قطعات، روشن ماندن موتور، بدون جاذبه‌ی خودرو و ویرایشگر زنده‌ی ۸ پارامتر هندلینگ.</li>
+  <li dir="rtl"><strong>دنیا، تلپورت، زمان و داخل ساختمان‌ها:</strong> تلپورت به مارکر، جلو، بالا، مختصات یا ۱۰ مکان آماده، اسپانر و مدیریت آبجکت، توقف ساعت بازی، قفل زمان (صبح، ظهر، غروب، شب)، تنظیم ساعت و سرعت زمان، افکت‌های اتمسفر (<span dir="ltr">Timecycle</span>)، مجاز کردن سلاح داخل ساختمان‌ها و باز کردن درهای نزدیک.</li>
+  <li dir="rtl"><strong>کنترل پلیس و ستاره‌ها:</strong> حالت بدون پلیس (<span dir="ltr">Never Wanted</span>)، تغییر زنده‌ی ستاره‌ها (<code dir="ltr">+1 / -1</code>)، پاک‌سازی فوری، قفل سطح تعقیب، حداکثر ۵ ستاره، حذف گشت تصادفی پلیس، بی‌صدا کردن آژیر و تنظیم محدوده پلیس.</li>
+  <li dir="rtl"><strong>پول، آمار و کاراکتر:</strong> پول نامحدود (<code dir="ltr">$20,000</code>)، جلوگیری از کاهش پول، واریز زنده (<code dir="ltr">+$5k / +$100k / +$1M</code>)، حداکثر رابطه، پروفایل جنایی حرفه‌ای، حداکثر قدرت و استقامت، تغییر لباس و جایگزینی <span dir="ltr">Mandy</span> یا <span dir="ltr">Vicky</span> به‌جای <span dir="ltr">Lucia</span>.</li>
   <li dir="rtl"><strong>رادیو اختصاصی داخل بازی:</strong> پخش فایل‌های <code dir="ltr">MP3</code>، <code dir="ltr">FLAC</code>، <code dir="ltr">WAV</code> و <code dir="ltr">OGG</code> از مسیر <code dir="ltr">/data/vi-patch/radio/</code> یا پوشه‌ی <code dir="ltr">radio/</code> روی فلش <span dir="ltr">USB</span> روی ایستگاه <span dir="ltr">Custom</span>.</li>
 </ul>
 
@@ -308,7 +316,7 @@ Built on top of **[ZiZc3/VI-Patch](https://github.com/ZiZc3/VI-Patch)** and the 
 <ul dir="rtl">
   <li dir="rtl"><strong>فارسی‌سازهای تکی:</strong> با پیلودهای زیرنویس جداگانه مانند <code dir="ltr">GTA-VI-PS5-Persian-Patch-v1.3.0.elf</code> و <code dir="ltr">GTA-VI-RushTeam.elf</code> سازگار است.</li>
   <li dir="rtl"><strong>هشدار مهم:</strong> فایل <code dir="ltr">RushTeam-patch launcher 5.elf</code> را هم‌زمان اجرا نکنید؛ چون کپی قدیمی روی پورت <code dir="ltr">47972</code> دارد.</li>
-  <li dir="rtl"><strong>حالت‌های ۶۰ و ۴۰ فریم:</strong> خروجی <code dir="ltr">120 Hz</code> در تنظیمات کنسول و نمایشگر باید فعال باشد.</li>
+  <li dir="rtl"><strong>حالت‌های فریم‌ریت بالا:</strong> برای عملکرد درست <code dir="ltr">120 FPS</code> و <code dir="ltr">40 FPS</code> خروجی <code dir="ltr">120 Hz</code> در تنظیمات کنسول و نمایشگر باید فعال باشد.</li>
   <li dir="rtl"><strong>فیکس‌های آب‌وهوا:</strong> فقط یکی از حالت‌های فیکس آب‌وهوا را هم‌زمان روشن کنید.</li>
   <li dir="rtl"><strong>رادیو اختصاصی:</strong> فایل‌های صوتی را داخل <code dir="ltr">/data/vi-patch/radio/</code> یا پوشه‌ی <code dir="ltr">radio/</code> روی فلش <span dir="ltr">USB</span> بریزید.</li>
 </ul>
